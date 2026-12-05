@@ -1,0 +1,102 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "titles": [
+        "Synthetic article for route testing",
+        "Second synthetic example"
+      ],
+      "viewport": 320,
+      "documentWidth": 320,
+      "articleWidth": 272,
+      "fonts": [
+        "manrope-s.3rjk17h6oms_8.ttf",
+        "instrument_sans-s.2r19_nnnp7853.ttf",
+        "ibm_plex_mono_medium-s.0uwx8ff8z0o7f.ttf",
+        "ibm_plex_mono_regular-s.21pssk39-cz7l.ttf"
+      ]
+    },
+    {
+      "width": 390,
+      "titles": [
+        "Synthetic article for route testing",
+        "Second synthetic example"
+      ],
+      "viewport": 390,
+      "documentWidth": 390,
+      "articleWidth": 342,
+      "fonts": [
+        "manrope-s.3rjk17h6oms_8.ttf",
+        "instrument_sans-s.2r19_nnnp7853.ttf",
+        "ibm_plex_mono_regular-s.21pssk39-cz7l.ttf",
+        "ibm_plex_mono_medium-s.0uwx8ff8z0o7f.ttf"
+      ]
+    },
+    {
+      "width": 768,
+      "titles": [
+        "Synthetic article for route testing",
+        "Second synthetic example"
+      ],
+      "viewport": 768,
+      "documentWidth": 768,
+      "articleWidth": 668.15625,
+      "fonts": [
+        "manrope-s.3rjk17h6oms_8.ttf",
+        "instrument_sans-s.2r19_nnnp7853.ttf",
+        "ibm_plex_mono_regular-s.21pssk39-cz7l.ttf",
+        "ibm_plex_mono_medium-s.0uwx8ff8z0o7f.ttf"
+      ]
+    },
+    {
+      "width": 1024,
+      "titles": [
+        "Synthetic article for route testing",
+        "Second synthetic example"
+      ],
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "articleWidth": 720,
+      "fonts": [
+        "manrope-s.3rjk17h6oms_8.ttf",
+        "instrument_sans-s.2r19_nnnp7853.ttf",
+        "ibm_plex_mono_regular-s.21pssk39-cz7l.ttf",
+        "ibm_plex_mono_medium-s.0uwx8ff8z0o7f.ttf"
+      ]
+    },
+    {
+      "width": 1440,
+      "titles": [
+        "Synthetic article for route testing",
+        "Second synthetic example"
+      ],
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "articleWidth": 720,
+      "fonts": [
+        "manrope-s.3rjk17h6oms_8.ttf",
+        "instrument_sans-s.2r19_nnnp7853.ttf",
+        "ibm_plex_mono_regular-s.21pssk39-cz7l.ttf",
+        "ibm_plex_mono_medium-s.0uwx8ff8z0o7f.ttf"
+      ]
+    },
+    {
+      "width": 1920,
+      "titles": [
+        "Synthetic article for route testing",
+        "Second synthetic example"
+      ],
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "articleWidth": 720,
+      "fonts": [
+        "manrope-s.3rjk17h6oms_8.ttf",
+        "instrument_sans-s.2r19_nnnp7853.ttf",
+        "ibm_plex_mono_regular-s.21pssk39-cz7l.ttf",
+        "ibm_plex_mono_medium-s.0uwx8ff8z0o7f.ttf"
+      ]
+    }
+  ],
+  "sitemap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>http://127.0.0.1:3215/</loc>\n</url>\n<url>\n<loc>http://127.0.0.1:3215/projects</loc>\n</url>\n<url>\n<loc>http://127.0.0.1:3215/projects/phase3-fixture</loc>\n</url>\n<url>\n<loc>http://127.0.0.1:3215/projects/sample-index</loc>\n</url>\n</urlset>\n",
+  "errors": []
+}

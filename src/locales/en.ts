@@ -24,7 +24,7 @@ const en = {
     titleHighlight: "Me",
     heading: "Who Am I?",
     bio1: "I'm Steven Jonathan Sihombing, a Software Engineer with a strong focus on backend development. I specialize in designing scalable RESTful APIs, clean architecture patterns, and building robust systems that power real-world applications.",
-    bio2: "I am a final-year Informatics student at Diponegoro University, deeply passionate about Software Engineering and currently expanding my expertise into AI Engineering — exploring how machine learning and intelligent systems can be integrated into production-grade applications.",
+    bio2: "I am a final-year Informatics student at Diponegoro University, deeply passionate about Software Engineering and currently expanding my expertise into AI Engineering exploring how machine learning and intelligent systems can be integrated into production-grade applications.",
     bio3: "Experienced in leading technical projects end-to-end, from architecture design to deployment. I thrive in collaborative environments and am committed to writing clean, maintainable code that solves meaningful problems.",
     university: "Diponegoro University",
     faculty: "Faculty of Computer Science",
@@ -63,7 +63,7 @@ const en = {
       description: "An e-commerce platform designed to showcase wedding products in an engaging and interactive format for potential customers.",
     },
     dcf: {
-      description: "A web platform for the Diponegoro Chemistry Fair — serving as a central hub for participants to access event information, registration, and updates.",
+      description: "A web platform for the Diponegoro Chemistry Fair serving as a central hub for participants to access event information, registration, and updates.",
     },
     /* ── Non-IT Project Content ───────────────── */
     informatics_orphanage: {

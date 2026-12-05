@@ -1,0 +1,1203 @@
+{
+  "widths": [
+    {
+      "route": "archive",
+      "status": 200,
+      "width": 320,
+      "scroll": 320,
+      "metrics": [
+        {
+          "selector": ".projects-archive",
+          "x": 24,
+          "y": 138,
+          "w": 272,
+          "h": 767,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "4px 24px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-intro",
+          "x": 24,
+          "y": 138,
+          "w": 272,
+          "h": 205,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "40px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-year h2",
+          "x": 24,
+          "y": 351,
+          "w": 272,
+          "h": 55,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "14px",
+          "line": "22px",
+          "weight": "500",
+          "padding": "16px 0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry",
+          "x": 24,
+          "y": 406,
+          "w": 272,
+          "h": 158,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "16px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry h3",
+          "x": 24,
+          "y": 422,
+          "w": 272,
+          "h": 58,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "22px",
+          "line": "29px",
+          "weight": "500",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry p",
+          "x": 24,
+          "y": 488,
+          "w": 272,
+          "h": 52,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "16px",
+          "line": "26px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "8px 0px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "archive",
+      "status": 200,
+      "width": 390,
+      "scroll": 390,
+      "metrics": [
+        {
+          "selector": ".projects-archive",
+          "x": 24,
+          "y": 138,
+          "w": 342,
+          "h": 711,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "4px 24px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-intro",
+          "x": 24,
+          "y": 138,
+          "w": 342,
+          "h": 178,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "40px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-year h2",
+          "x": 24,
+          "y": 324,
+          "w": 342,
+          "h": 55,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "14px",
+          "line": "22px",
+          "weight": "500",
+          "padding": "16px 0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry",
+          "x": 24,
+          "y": 379,
+          "w": 342,
+          "h": 129,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "16px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry h3",
+          "x": 24,
+          "y": 395,
+          "w": 342,
+          "h": 29,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "22px",
+          "line": "29px",
+          "weight": "500",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry p",
+          "x": 24,
+          "y": 432,
+          "w": 342,
+          "h": 52,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "16px",
+          "line": "26px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "8px 0px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "archive",
+      "status": 200,
+      "width": 768,
+      "scroll": 768,
+      "metrics": [
+        {
+          "selector": ".projects-archive",
+          "x": 49.921875,
+          "y": 101,
+          "w": 668.15625,
+          "h": 670,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "4px 49.9219px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-intro",
+          "x": 49.921875,
+          "y": 101,
+          "w": 668.15625,
+          "h": 183,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-year h2",
+          "x": 49.921875,
+          "y": 292,
+          "w": 668.15625,
+          "h": 55,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "14px",
+          "line": "22px",
+          "weight": "500",
+          "padding": "16px 0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry",
+          "x": 49.921875,
+          "y": 347,
+          "w": 668.15625,
+          "h": 106,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "16px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry h3",
+          "x": 49.921875,
+          "y": 363,
+          "w": 668.15625,
+          "h": 32,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "24px",
+          "line": "32px",
+          "weight": "500",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry p",
+          "x": 49.921875,
+          "y": 403,
+          "w": 668.15625,
+          "h": 26,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "16px",
+          "line": "26px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "8px 0px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "archive",
+      "status": 200,
+      "width": 1024,
+      "scroll": 1024,
+      "metrics": [
+        {
+          "selector": ".projects-archive",
+          "x": 72,
+          "y": 101,
+          "w": 880,
+          "h": 670,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "4px 72px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-intro",
+          "x": 72,
+          "y": 101,
+          "w": 880,
+          "h": 183,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-year h2",
+          "x": 72,
+          "y": 292,
+          "w": 880,
+          "h": 55,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "14px",
+          "line": "22px",
+          "weight": "500",
+          "padding": "16px 0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry",
+          "x": 72,
+          "y": 347,
+          "w": 880,
+          "h": 106,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "16px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry h3",
+          "x": 72,
+          "y": 363,
+          "w": 880,
+          "h": 32,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "24px",
+          "line": "32px",
+          "weight": "500",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry p",
+          "x": 72,
+          "y": 403,
+          "w": 880,
+          "h": 26,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "16px",
+          "line": "26px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "8px 0px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "archive",
+      "status": 200,
+      "width": 1440,
+      "scroll": 1440,
+      "metrics": [
+        {
+          "selector": ".projects-archive",
+          "x": 280,
+          "y": 101,
+          "w": 880,
+          "h": 670,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "4px 280px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-intro",
+          "x": 280,
+          "y": 101,
+          "w": 880,
+          "h": 183,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-year h2",
+          "x": 280,
+          "y": 292,
+          "w": 880,
+          "h": 55,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "14px",
+          "line": "22px",
+          "weight": "500",
+          "padding": "16px 0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry",
+          "x": 280,
+          "y": 347,
+          "w": 880,
+          "h": 106,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "16px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry h3",
+          "x": 280,
+          "y": 363,
+          "w": 880,
+          "h": 32,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "24px",
+          "line": "32px",
+          "weight": "500",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry p",
+          "x": 280,
+          "y": 403,
+          "w": 880,
+          "h": 26,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "16px",
+          "line": "26px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "8px 0px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "archive",
+      "status": 200,
+      "width": 1920,
+      "scroll": 1920,
+      "metrics": [
+        {
+          "selector": ".projects-archive",
+          "x": 520,
+          "y": 101,
+          "w": 880,
+          "h": 670,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "4px 520px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-intro",
+          "x": 520,
+          "y": 101,
+          "w": 880,
+          "h": 183,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".archive-year h2",
+          "x": 520,
+          "y": 292,
+          "w": 880,
+          "h": 55,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "14px",
+          "line": "22px",
+          "weight": "500",
+          "padding": "16px 0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry",
+          "x": 520,
+          "y": 347,
+          "w": 880,
+          "h": 106,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "16px 0px 24px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry h3",
+          "x": 520,
+          "y": 363,
+          "w": 880,
+          "h": 32,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "24px",
+          "line": "32px",
+          "weight": "500",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-entry p",
+          "x": 520,
+          "y": 403,
+          "w": 880,
+          "h": 26,
+          "font": "instrument, \"instrument Fallback\", sans-serif",
+          "size": "16px",
+          "line": "26px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "8px 0px 0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "detail",
+      "status": 200,
+      "width": 320,
+      "scroll": 320,
+      "metrics": [
+        {
+          "selector": ".project-intro",
+          "x": 24,
+          "y": 174,
+          "w": 272,
+          "h": 443,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "40px 0px",
+          "margin": "0px 24px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-identity h1",
+          "x": 24,
+          "y": 286,
+          "w": 272,
+          "h": 147,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "42px",
+          "line": "49px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-subtitle",
+          "x": 24,
+          "y": 449,
+          "w": 272,
+          "h": 93,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-hero",
+          "x": 24,
+          "y": 617,
+          "w": 272,
+          "h": 213,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 24px 40px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".article-prose",
+          "x": 24,
+          "y": 870,
+          "w": 272,
+          "h": 1283.546875,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 24px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-end h2",
+          "x": 24,
+          "y": 2201.546875,
+          "w": 272,
+          "h": 31,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "detail",
+      "status": 200,
+      "width": 390,
+      "scroll": 390,
+      "metrics": [
+        {
+          "selector": ".project-intro",
+          "x": 24,
+          "y": 174,
+          "w": 342,
+          "h": 363,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "40px 0px",
+          "margin": "0px 24px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-identity h1",
+          "x": 24,
+          "y": 286,
+          "w": 342,
+          "h": 98,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "42px",
+          "line": "49px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-subtitle",
+          "x": 24,
+          "y": 400,
+          "w": 342,
+          "h": 62,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-hero",
+          "x": 24,
+          "y": 537,
+          "w": 342,
+          "h": 230.375,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 24px 40px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".article-prose",
+          "x": 24,
+          "y": 807.375,
+          "w": 342,
+          "h": 1149.546875,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 24px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-end h2",
+          "x": 24,
+          "y": 2004.921875,
+          "w": 342,
+          "h": 31,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "detail",
+      "status": 200,
+      "width": 768,
+      "scroll": 768,
+      "metrics": [
+        {
+          "selector": ".project-intro",
+          "x": 49.921875,
+          "y": 137,
+          "w": 668.15625,
+          "h": 457,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 40px",
+          "margin": "0px 49.9219px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-identity h1",
+          "x": 49.921875,
+          "y": 273,
+          "w": 668.15625,
+          "h": 144,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "64px",
+          "line": "72px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-subtitle",
+          "x": 49.921875,
+          "y": 433,
+          "w": 668.15625,
+          "h": 86,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "34px",
+          "line": "43px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-hero",
+          "x": 49.921875,
+          "y": 594,
+          "w": 668.15625,
+          "h": 413.828125,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 49.9219px 40px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".article-prose",
+          "x": 49.921875,
+          "y": 1047.828125,
+          "w": 668.15625,
+          "h": 1043.546875,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "19px",
+          "line": "30px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 49.9219px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-end h2",
+          "x": 49.921875,
+          "y": 2139.375,
+          "w": 668.15625,
+          "h": 31,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "detail",
+      "status": 200,
+      "width": 1024,
+      "scroll": 1024,
+      "metrics": [
+        {
+          "selector": ".project-intro",
+          "x": 67.46875,
+          "y": 137,
+          "w": 889.046875,
+          "h": 414,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 40px",
+          "margin": "0px 67.4844px 0px 67.4688px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-identity h1",
+          "x": 67.46875,
+          "y": 273,
+          "w": 889.046875,
+          "h": 144,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "64px",
+          "line": "72px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-subtitle",
+          "x": 67.46875,
+          "y": 433,
+          "w": 889.046875,
+          "h": 43,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "34px",
+          "line": "43px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-hero",
+          "x": 67.46875,
+          "y": 551,
+          "w": 889.046875,
+          "h": 538.078125,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 67.4844px 40px 67.4688px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".article-prose",
+          "x": 152,
+          "y": 1129.078125,
+          "w": 720,
+          "h": 1013.546875,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "19px",
+          "line": "30px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 152px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-end h2",
+          "x": 152,
+          "y": 2190.625,
+          "w": 720,
+          "h": 31,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "detail",
+      "status": 200,
+      "width": 1440,
+      "scroll": 1440,
+      "metrics": [
+        {
+          "selector": ".project-intro",
+          "x": 240,
+          "y": 137,
+          "w": 960,
+          "h": 342,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 40px",
+          "margin": "0px 240px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-identity h1",
+          "x": 240,
+          "y": 273,
+          "w": 960,
+          "h": 72,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "64px",
+          "line": "72px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-subtitle",
+          "x": 240,
+          "y": 361,
+          "w": 960,
+          "h": 43,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "34px",
+          "line": "43px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-hero",
+          "x": 240,
+          "y": 479,
+          "w": 960,
+          "h": 578,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 240px 40px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".article-prose",
+          "x": 360,
+          "y": 1097,
+          "w": 720,
+          "h": 1013.546875,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "19px",
+          "line": "30px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 360px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-end h2",
+          "x": 360,
+          "y": 2158.546875,
+          "w": 720,
+          "h": 31,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    },
+    {
+      "route": "detail",
+      "status": 200,
+      "width": 1920,
+      "scroll": 1920,
+      "metrics": [
+        {
+          "selector": ".project-intro",
+          "x": 480,
+          "y": 137,
+          "w": 960,
+          "h": 342,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "64px 0px 40px",
+          "margin": "0px 480px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-identity h1",
+          "x": 480,
+          "y": 273,
+          "w": 960,
+          "h": 72,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "64px",
+          "line": "72px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-subtitle",
+          "x": 480,
+          "y": 361,
+          "w": 960,
+          "h": 43,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "34px",
+          "line": "43px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-hero",
+          "x": 480,
+          "y": 479,
+          "w": 960,
+          "h": 578,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "17px",
+          "line": "27px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 480px 40px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".article-prose",
+          "x": 600,
+          "y": 1097,
+          "w": 720,
+          "h": 1013.546875,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "19px",
+          "line": "30px",
+          "weight": "400",
+          "padding": "0px",
+          "margin": "0px 600px",
+          "border": "0px solid rgb(229, 231, 235)"
+        },
+        {
+          "selector": ".project-end h2",
+          "x": 600,
+          "y": 2158.546875,
+          "w": 720,
+          "h": 31,
+          "font": "manrope, \"manrope Fallback\", sans-serif",
+          "size": "23px",
+          "line": "31px",
+          "weight": "600",
+          "padding": "0px",
+          "margin": "0px 0px 16px",
+          "border": "0px solid rgb(229, 231, 235)"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "fonts": [
+    {
+      "route": "archive",
+      "entries": [
+        {
+          "name": "manrope-s.3rjk17h6oms_8.ttf",
+          "bytes": 69160,
+          "decoded": 164700
+        },
+        {
+          "name": "instrument_sans-s.2r19_nnnp7853.ttf",
+          "bytes": 113081,
+          "decoded": 194336
+        }
+      ]
+    },
+    {
+      "route": "detail",
+      "entries": [
+        {
+          "name": "manrope-s.3rjk17h6oms_8.ttf",
+          "bytes": 69160,
+          "decoded": 164700
+        },
+        {
+          "name": "ibm_plex_mono_medium-s.0uwx8ff8z0o7f.ttf",
+          "bytes": 58516,
+          "decoded": 136704
+        },
+        {
+          "name": "ibm_plex_mono_regular-s.21pssk39-cz7l.ttf",
+          "bytes": 57299,
+          "decoded": 135580
+        }
+      ]
+    }
+  ],
+  "entryReuse": {
+    "before": "instrument, \"instrument Fallback\", sans-serif",
+    "after": "manrope, \"manrope Fallback\", sans-serif"
+  },
+  "skip": {
+    "text": "Skip to content",
+    "outline": "2px solid rgb(75, 89, 68)"
+  },
+  "skipTarget": "main-content",
+  "motion": "auto",
+  "arrivalScroll": 0,
+  "historyBack": "http://127.0.0.1:3215/projects/phase3-fixture",
+  "historyForward": "http://127.0.0.1:3215/projects/phase3-fixture",
+  "http": [
+    {
+      "path": "/projects/walletx",
+      "status": 404
+    },
+    {
+      "path": "/projects/unknown",
+      "status": 404
+    },
+    {
+      "path": "/projects/invalid%20slug",
+      "status": 404
+    },
+    {
+      "path": "/projects/walletx?preview=true",
+      "status": 404
+    },
+    {
+      "path": "/projects-preview",
+      "status": 404
+    },
+    {
+      "path": "/projects-preview/phase3-fixture",
+      "status": 404
+    },
+    {
+      "path": "/loader-preview",
+      "status": 404
+    },
+    {
+      "path": "/article-preview",
+      "status": 404
+    },
+    {
+      "path": "/images/walletx.png",
+      "status": 404
+    },
+    {
+      "path": "/images/web-dashboard-ftth.png",
+      "status": 404
+    }
+  ],
+  "sitemap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>http://127.0.0.1:3215/</loc>\n</url>\n<url>\n<loc>http://127.0.0.1:3215/projects</loc>\n</url>\n<url>\n<loc>http://127.0.0.1:3215/projects/phase3-fixture</loc>\n</url>\n<url>\n<loc>http://127.0.0.1:3215/projects/sample-index</loc>\n</url>\n</urlset>\n"
+}

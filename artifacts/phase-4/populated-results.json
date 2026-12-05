@@ -1,0 +1,24 @@
+[
+  {
+    "width": 390,
+    "entries": [
+      "Synthetic article for route testingSynthetic description for isolated route verification.",
+      "Second synthetic exampleAnother isolated example."
+    ],
+    "fonts": [
+      "instrument, \"instrument Fallback\", sans-serif",
+      "instrument, \"instrument Fallback\", sans-serif"
+    ]
+  },
+  {
+    "width": 1440,
+    "entries": [
+      "Synthetic article for route testingSynthetic description for isolated route verification.",
+      "Second synthetic exampleAnother isolated example."
+    ],
+    "fonts": [
+      "instrument, \"instrument Fallback\", sans-serif",
+      "instrument, \"instrument Fallback\", sans-serif"
+    ]
+  }
+]

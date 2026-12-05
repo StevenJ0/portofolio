@@ -11,7 +11,7 @@ interface ItProject {
   tags: string[];
   link: string;
   featured: boolean;
-  descKey: keyof ReturnType<typeof getProjectContent>;
+  descKey: 'investsense' | 'walletx' | 'dcf2026' | 'capex' | 'portfolio' | 'boxsl' | 'dcf';
 }
 
 interface NonItProject {
@@ -21,7 +21,7 @@ interface NonItProject {
   image: string;
   period: string;
   location: string;
-  descKey: keyof ReturnType<typeof getProjectContent>;
+  descKey: 'informatics_orphanage' | 'informatics_care';
   gallery: string[];
 }
 
@@ -39,7 +39,7 @@ const IT_PROJECTS: ItProject[] = [
   {
     id: 1,
     title: 'WalletX',
-    image: '/images/walletx.png',
+    image: '/images/project-image-unavailable.svg',
     tags: ['Golang', 'Flutter', 'PostgreSQL', 'Supabase', 'Redis', 'Telegram Bot API', 'SMTP', 'Vercel'],
     link: 'https://github.com/asyersamuel/walletx-be.git',
     featured: false,
@@ -57,7 +57,7 @@ const IT_PROJECTS: ItProject[] = [
   {
     id: 3,
     title: 'Capex Dashboard (FTTH)',
-    image: '/images/web-dashboard-ftth.png',
+    image: '/images/project-image-unavailable.svg',
     tags: ['React', 'Next.js', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'JWT', 'Telegram Bot'],
     link: 'https://dashboard-ftth.vercel.app/',
     featured: false,
@@ -116,22 +116,13 @@ const NON_IT_PROJECTS: NonItProject[] = [
 ];
 
 /* ─── Helper: get translated project content from t ─────────── */
-function getProjectContent(t: any) {
-  return t.projects as {
-    investsense: { description: string };
-    walletx: { description: string };
-    dcf2026: { description: string };
-    capex: { description: string };
-    portfolio: { description: string };
-    boxsl: { description: string };
-    dcf: { description: string };
-    informatics_orphanage: { description: string; achievements: string[] };
-    informatics_care: { description: string; achievements: string[] };
-    [key: string]: any;
-  };
+type ProjectContent = { description: string; achievements?: string[] };
+type Project = ItProject | NonItProject;
+
+function getProjectContent(t: ReturnType<typeof useLocale>["t"]) {
+  return t.projects;
 }
 
-/* ─── IT Project Card ───────────────────────────────────────── */
 const ProjectCard = ({
   project,
   content,
@@ -235,7 +226,7 @@ const NonItCard = ({
         <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
       </div>
       <div className="p-5">
-        <p className="text-gold text-xs font-bold mb-1">{project.organization}</p>
+        <p className="text-gold text-xs font-bold mb-1">{'organization' in project && project.organization}</p>
         <h3 className="text-white font-bold text-base mb-2">{project.title}</h3>
         <div className="flex flex-wrap gap-3 text-[#666] text-xs mb-3">
           <span className="flex items-center gap-1"><FaCalendarAlt />{project.period}</span>
@@ -257,8 +248,8 @@ const DetailModal = ({
   onClose,
   isIt,
 }: {
-  project: any;
-  content: any;
+  project: Project;
+  content: ProjectContent;
   onClose: () => void;
   isIt: boolean;
 }) => {
@@ -292,19 +283,19 @@ const DetailModal = ({
           </button>
           <div className="absolute bottom-5 left-7 right-7">
             <h2 className="text-white font-extrabold text-2xl sm:text-3xl leading-tight drop-shadow-lg">{project.title}</h2>
-            {!isIt && <p className="text-gold text-sm mt-1.5 font-semibold">{project.organization}</p>}
+            {!isIt && <p className="text-gold text-sm mt-1.5 font-semibold">{'organization' in project && project.organization}</p>}
           </div>
         </div>
 
         <div className="p-7 space-y-6">
-          {!isIt && project.period && (
+          {!isIt && 'period' in project && project.period && (
             <div className="flex flex-wrap gap-5 text-[#888] text-sm">
               <span className="flex items-center gap-2"><FaCalendarAlt className="text-gold text-xs" />{project.period}</span>
               <span className="flex items-center gap-2"><FaMapMarkerAlt className="text-gold text-xs" />{project.location}</span>
             </div>
           )}
 
-          {isIt && project.tags && (
+          {isIt && 'tags' in project && project.tags && (
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag: string) => (
                 <span
@@ -341,7 +332,7 @@ const DetailModal = ({
             </div>
           )}
 
-          {project.gallery && project.gallery.length > 0 && (
+          {'gallery' in project && project.gallery.length > 0 && (
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-1 h-5 rounded-full bg-gold" />
@@ -357,7 +348,7 @@ const DetailModal = ({
             </div>
           )}
 
-          {isIt && project.link && project.link !== '/' && (
+          {isIt && 'link' in project && project.link && project.link !== '/' && (
             <div className="pt-2">
               <a
                 href={project.link}
@@ -386,12 +377,12 @@ const DetailModal = ({
 /* ─── Main Component ────────────────────────────────────────── */
 const ProjectsExperiencesSection = () => {
   const [activeTab, setActiveTab] = useState<'it' | 'non-it'>('it');
-  const [modalState, setModalState] = useState<{ project: any; content: any; isIt: boolean } | null>(null);
+  const [modalState, setModalState] = useState<{ project: Project; content: ProjectContent; isIt: boolean } | null>(null);
   const { t } = useLocale();
 
   const projectContent = getProjectContent(t);
 
-  const openModal = (project: any, content: any, isIt: boolean) => {
+  const openModal = (project: Project, content: ProjectContent, isIt: boolean) => {
     setModalState({ project, content, isIt });
     document.body.style.overflow = 'hidden';
   };

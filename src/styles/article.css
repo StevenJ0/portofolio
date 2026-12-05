@@ -1,0 +1,26 @@
+.article-prose { color: var(--editorial-ink); font-family: var(--font-manrope), sans-serif; font-size: 19px; line-height: 30px; overflow-wrap: anywhere; }
+.article-prose > * + * { margin-top: 16px; }
+.article-prose > h2:not(:first-child), .article-prose > aside, .article-prose > pre, .article-prose > figure, .article-prose > .article-table { margin-top: 48px; }
+.article-prose h1 { font-size: 64px; line-height: 72px; letter-spacing: -2.4px; font-weight: 600; }
+.article-prose h2 { font-size: 26px; line-height: 35px; letter-spacing: -.6px; font-weight: 600; }
+.article-prose h3 { font-size: 22px; line-height: 30px; font-weight: 600; }
+.article-prose a { color: var(--editorial-accent); text-decoration: underline; text-underline-offset: 3px; }
+.article-prose ul, .article-prose ol { padding-left: 24px; }
+.article-prose ul { list-style: disc; }
+.article-prose ol { list-style: decimal; }
+.article-prose code { font-family: var(--font-plex-mono), monospace; font-size: 13px; }
+.article-prose pre { overflow-x: auto; padding: 24px; background: var(--editorial-panel); line-height: 23px; overflow-wrap: normal; }
+.article-prose blockquote { border-left: 2px solid var(--editorial-accent); padding: 8px 0 8px 24px; color: var(--editorial-accent); }
+.article-question { border-left: 2px solid var(--editorial-rule); padding: 8px 0 8px 24px; }
+.article-question-text { font-size: 26px; line-height: 35px; font-weight: 600; letter-spacing: -.6px; color: var(--editorial-accent); }
+.article-question-support { margin-top: 16px; color: var(--editorial-muted); font-size: 14px; line-height: 22px; }
+.article-note { background: var(--editorial-panel); padding: 24px; font-size: 17px; line-height: 27px; }
+.article-note strong { display: block; font-size: 15px; line-height: 22px; margin-bottom: 8px; }
+.article-figure img { display: block; max-width: 100%; height: auto; }
+.article-figure figcaption { color: var(--editorial-muted); font-size: 14px; line-height: 22px; margin-top: 8px; }
+.article-table { overflow-x: auto; }
+.article-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; overflow-wrap: normal; }
+.article-table code { white-space: nowrap; }
+.article-table th, .article-table td { text-align: left; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--editorial-rule); }
+.article-table th { font-size: 15px; font-weight: 600; }
+@media (max-width: 767px) { .article-prose { font-size: 17px; line-height: 27px; } .article-prose h1 { font-size: 42px; line-height: 49px; letter-spacing: -1.4px; } .article-prose h2 { font-size: 23px; line-height: 31px; } .article-question-text { font-size: 23px; line-height: 31px; letter-spacing: -.5px; } }

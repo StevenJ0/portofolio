@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { Locale, Dictionary, getLocale } from '@/locales';
 
 interface LocaleContextType {
@@ -14,37 +14,32 @@ const LocaleContext = createContext<LocaleContextType>({
 });
 
 export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<Locale>('en');
-  const [t, setT] = useState<Dictionary>(getLocale('en'));
+  const stored = useSyncExternalStore(
+    () => () => {},
+    () => localStorage.getItem('locale'),
+    () => null,
+  );
+  const [selected, setSelected] = useState<Locale | null>(null);
+  const locale: Locale = selected ?? (stored === 'id' ? 'id' : 'en');
+  const t = getLocale(locale);
 
   useEffect(() => {
-    // Check localStorage first
-    const stored = localStorage.getItem('locale') as Locale | null;
-    if (stored === 'en' || stored === 'id') {
-      setLocaleState(stored);
-      setT(getLocale(stored));
-      return;
-    }
-
-    // No stored preference — detect from IP
+    if (stored === 'en' || stored === 'id' || selected) return;
+    let cancelled = false;
     fetch('/api/locale')
       .then((res) => res.json())
       .then((data: { locale: Locale }) => {
+        if (cancelled) return;
         const detected: Locale = data.locale === 'id' ? 'id' : 'en';
-        setLocaleState(detected);
-        setT(getLocale(detected));
+        setSelected(detected);
         localStorage.setItem('locale', detected);
       })
-      .catch(() => {
-        // Default to English on error
-        setLocaleState('en');
-        setT(getLocale('en'));
-      });
-  }, []);
+      .catch(() => { if (!cancelled) setSelected('en'); });
+    return () => { cancelled = true; };
+  }, [stored, selected]);
 
   const setLocale = useCallback((lang: Locale) => {
-    setLocaleState(lang);
-    setT(getLocale(lang));
+    setSelected(lang);
     localStorage.setItem('locale', lang);
   }, []);
 

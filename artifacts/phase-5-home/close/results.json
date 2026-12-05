@@ -1,0 +1,376 @@
+{
+  "390": {
+    "periods": [
+      "January — February 2026",
+      "February — July 2026"
+    ],
+    "Telkom Indonesia": {
+      "ariaLabel": "Close",
+      "ariaSnapshot": "- button \"Close\"",
+      "focusedOnOpen": true,
+      "focus": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "solid 2px rgb(75, 89, 68)",
+          "outlineOffset": "3px",
+          "focusVisible": true
+        },
+        "box": {
+          "x": 318,
+          "y": 24,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "default": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(101, 96, 87)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 318,
+          "y": 24,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "hover": {
+        "style": {
+          "color": "rgb(38, 56, 47)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(38, 56, 47)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 318,
+          "y": 24,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "header": {
+        "title": {
+          "x": 24,
+          "y": 24,
+          "width": 210.90625,
+          "height": 32
+        },
+        "role": {
+          "x": 24,
+          "y": 80,
+          "width": 342,
+          "height": 26
+        },
+        "period": {
+          "x": 24,
+          "y": 114,
+          "width": 342,
+          "height": 22
+        },
+        "dialog": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "right": 24,
+      "restoredToTrigger": true
+    },
+    "DBS Foundation Coding Camp": {
+      "ariaLabel": "Close",
+      "ariaSnapshot": "- button \"Close\"",
+      "focusedOnOpen": true,
+      "focus": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "solid 2px rgb(75, 89, 68)",
+          "outlineOffset": "3px",
+          "focusVisible": true
+        },
+        "box": {
+          "x": 318,
+          "y": 24,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "default": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(101, 96, 87)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 318,
+          "y": 24,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "hover": {
+        "style": {
+          "color": "rgb(38, 56, 47)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(38, 56, 47)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 318,
+          "y": 24,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "header": {
+        "title": {
+          "x": 24,
+          "y": 24,
+          "width": 278,
+          "height": 64
+        },
+        "role": {
+          "x": 24,
+          "y": 96,
+          "width": 342,
+          "height": 26
+        },
+        "period": {
+          "x": 24,
+          "y": 130,
+          "width": 342,
+          "height": 22
+        },
+        "dialog": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "right": 24,
+      "restoredToTrigger": true
+    },
+    "overflow": false
+  },
+  "1440": {
+    "periods": [
+      "January — February 2026",
+      "February — July 2026"
+    ],
+    "Telkom Indonesia": {
+      "ariaLabel": "Close",
+      "ariaSnapshot": "- button \"Close\"",
+      "focusedOnOpen": true,
+      "focus": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "solid 2px rgb(75, 89, 68)",
+          "outlineOffset": "3px",
+          "focusVisible": true
+        },
+        "box": {
+          "x": 608,
+          "y": 40,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "default": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(101, 96, 87)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 608,
+          "y": 40,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "hover": {
+        "style": {
+          "color": "rgb(38, 56, 47)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(38, 56, 47)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 608,
+          "y": 40,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "header": {
+        "title": {
+          "x": 416,
+          "y": 364,
+          "width": 227.140625,
+          "height": 34
+        },
+        "role": {
+          "x": 416,
+          "y": 420,
+          "width": 608,
+          "height": 26
+        },
+        "period": {
+          "x": 416,
+          "y": 454,
+          "width": 608,
+          "height": 22
+        },
+        "dialog": {
+          "x": 368,
+          "y": 324,
+          "width": 704,
+          "height": 252
+        }
+      },
+      "right": 48,
+      "restoredToTrigger": true
+    },
+    "DBS Foundation Coding Camp": {
+      "ariaLabel": "Close",
+      "ariaSnapshot": "- button \"Close\"",
+      "focusedOnOpen": true,
+      "focus": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "solid 2px rgb(75, 89, 68)",
+          "outlineOffset": "3px",
+          "focusVisible": true
+        },
+        "box": {
+          "x": 608,
+          "y": 40,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "default": {
+        "style": {
+          "color": "rgb(101, 96, 87)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(101, 96, 87)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 608,
+          "y": 40,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "hover": {
+        "style": {
+          "color": "rgb(38, 56, 47)",
+          "underline": "underline",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "500",
+          "fontFamily": "instrument, \"instrument Fallback\", sans-serif",
+          "outline": "none 3px rgb(38, 56, 47)",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "box": {
+          "x": 608,
+          "y": 40,
+          "w": 48,
+          "h": 48
+        }
+      },
+      "header": {
+        "title": {
+          "x": 416,
+          "y": 364,
+          "width": 397.140625,
+          "height": 34
+        },
+        "role": {
+          "x": 416,
+          "y": 420,
+          "width": 608,
+          "height": 26
+        },
+        "period": {
+          "x": 416,
+          "y": 454,
+          "width": 608,
+          "height": 22
+        },
+        "dialog": {
+          "x": 368,
+          "y": 324,
+          "width": 704,
+          "height": 252
+        }
+      },
+      "right": 48,
+      "restoredToTrigger": true
+    },
+    "overflow": false
+  }
+}

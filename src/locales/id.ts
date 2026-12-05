@@ -24,7 +24,7 @@ const id = {
     titleHighlight: "Saya",
     heading: "Siapa Saya?",
     bio1: "Saya Steven Jonathan Sihombing, seorang Software Engineer dengan fokus kuat pada pengembangan backend. Saya mengkhususkan diri dalam merancang RESTful API yang skalabel, pola clean architecture, dan membangun sistem yang andal untuk aplikasi dunia nyata.",
-    bio2: "Saya adalah mahasiswa Informatika tahun akhir di Universitas Diponegoro, sangat bersemangat di bidang Rekayasa Perangkat Lunak dan saat ini sedang memperluas keahlian ke AI Engineering — mengeksplorasi bagaimana machine learning dan sistem cerdas dapat diintegrasikan ke dalam aplikasi production-grade.",
+    bio2: "Saya adalah mahasiswa Informatika tahun akhir di Universitas Diponegoro, sangat bersemangat di bidang Rekayasa Perangkat Lunak dan saat ini sedang memperluas keahlian ke AI Engineering mengeksplorasi bagaimana machine learning dan sistem cerdas dapat diintegrasikan ke dalam aplikasi production-grade.",
     bio3: "Berpengalaman memimpin proyek teknis secara end-to-end, mulai dari desain arsitektur hingga deployment. Saya berkembang dalam lingkungan kolaboratif dan berkomitmen menulis kode yang bersih dan mudah dipelihara untuk memecahkan masalah yang bermakna.",
     university: "Universitas Diponegoro",
     faculty: "Fakultas Ilmu Komputer",
@@ -63,7 +63,7 @@ const id = {
       description: "Platform e-commerce yang dirancang untuk memamerkan produk pernikahan dengan format interaktif yang menarik bagi calon pelanggan.",
     },
     dcf: {
-      description: "Platform web untuk Diponegoro Chemistry Fair — pusat informasi bagi peserta untuk mengakses info acara, pendaftaran, dan pembaruan.",
+      description: "Platform web untuk Diponegoro Chemistry Fair pusat informasi bagi peserta untuk mengakses info acara, pendaftaran, dan pembaruan.",
     },
     /* ── Konten Proyek Non-IT ─────────────────── */
     informatics_orphanage: {

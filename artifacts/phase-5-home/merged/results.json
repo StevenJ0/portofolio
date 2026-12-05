@@ -1,0 +1,494 @@
+{
+  "390": {
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "fullPage": "home-390.png",
+    "selected": {
+      "header": {
+        "x": 24,
+        "y": 1056,
+        "w": 342,
+        "h": 114
+      },
+      "h2": {
+        "x": 24,
+        "y": 1080,
+        "w": 342,
+        "h": 32
+      },
+      "intro": {
+        "x": 24,
+        "y": 1120,
+        "w": 342,
+        "h": 26
+      },
+      "h2css": {
+        "font-size": "26px",
+        "line-height": "32px"
+      },
+      "introcss": {
+        "font-size": "16px",
+        "line-height": "26px",
+        "max-width": "none"
+      }
+    },
+    "hero": {
+      "greeting": {
+        "font-size": "17px",
+        "line-height": "27px"
+      },
+      "h1": {
+        "font-size": "42px",
+        "line-height": "49px",
+        "letter-spacing": "-1.4px"
+      },
+      "role": {
+        "font-size": "23px",
+        "line-height": "33px"
+      },
+      "boxes": {
+        "intro": {
+          "x": 24,
+          "y": -525,
+          "w": 342,
+          "h": 455
+        },
+        "greeting": {
+          "x": 24,
+          "y": -525,
+          "w": 45.7,
+          "h": 27
+        },
+        "h1": {
+          "x": 24,
+          "y": -486,
+          "w": 316.5,
+          "h": 98
+        },
+        "role": {
+          "x": 24,
+          "y": -376,
+          "w": 308.2,
+          "h": 66
+        },
+        "desc": {
+          "x": 24,
+          "y": -298,
+          "w": 342,
+          "h": 108
+        },
+        "actions": {
+          "x": 24,
+          "y": -178,
+          "w": 304.2,
+          "h": 48
+        },
+        "socials": {
+          "x": 24,
+          "y": -118,
+          "w": 228.6,
+          "h": 48
+        },
+        "workspace": {
+          "x": 24,
+          "y": -46,
+          "w": 342,
+          "h": 320
+        },
+        "caption": {
+          "x": 24,
+          "y": 252,
+          "w": 342,
+          "h": 22
+        },
+        "context": {
+          "x": 24,
+          "y": 298,
+          "w": 342,
+          "h": 67
+        }
+      }
+    },
+    "experience": {
+      "org": {
+        "font-size": "22px",
+        "line-height": "29px",
+        "letter-spacing": "-0.264px",
+        "color": "rgb(38, 56, 47)",
+        "font-family": "instrument, \"instrument Fallback\", sans-serif"
+      },
+      "role": {
+        "font-size": "16px",
+        "line-height": "26px",
+        "color": "rgb(101, 96, 87)"
+      },
+      "period": {
+        "font-size": "14px",
+        "line-height": "22px",
+        "font-weight": "500",
+        "color": "rgb(101, 96, 87)"
+      },
+      "boxes": {
+        "trigger0": {
+          "x": 24,
+          "y": 838,
+          "w": 342,
+          "h": 142
+        },
+        "org": {
+          "x": 24,
+          "y": 862,
+          "w": 342,
+          "h": 29
+        },
+        "role": {
+          "x": 24,
+          "y": 899,
+          "w": 342,
+          "h": 26
+        },
+        "period": {
+          "x": 24,
+          "y": 933,
+          "w": 342,
+          "h": 22
+        },
+        "trigger1": {
+          "x": 24,
+          "y": 980,
+          "w": 342,
+          "h": 141
+        }
+      },
+      "borders": [
+        {
+          "border-bottom-width": "1px",
+          "border-bottom-color": "rgb(200, 194, 183)"
+        },
+        {
+          "border-bottom-width": "0px"
+        }
+      ]
+    },
+    "about": {
+      "label": {
+        "x": 24,
+        "y": 877,
+        "w": 342,
+        "h": 24
+      },
+      "statement": {
+        "x": 24,
+        "y": 925,
+        "w": 342,
+        "h": 78
+      },
+      "narrative": {
+        "x": 24,
+        "y": 1027,
+        "w": 342,
+        "h": 104
+      },
+      "link": {
+        "x": 24,
+        "y": 1083,
+        "w": 118.7,
+        "h": 48
+      },
+      "location": {
+        "x": 24,
+        "y": 1155,
+        "w": 342,
+        "h": 22
+      }
+    },
+    "focus": {
+      "tabsToTrigger": 12,
+      "trigger": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "rgb(75, 89, 68)",
+        "outline-offset": "3px"
+      },
+      "triggerFocusVisible": true,
+      "closeFocused": true,
+      "closeFocusVisible": true,
+      "close": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "rgb(75, 89, 68)",
+        "outline-offset": "3px",
+        "min-width": "48px",
+        "min-height": "48px"
+      },
+      "closeBox": {
+        "x": 308.1,
+        "y": 24,
+        "w": 57.9,
+        "h": 48
+      },
+      "dialogBox": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      "dialogCss": {
+        "background-color": "rgb(246, 244, 239)",
+        "border-radius": "0px"
+      },
+      "overlay": {
+        "background-color": "rgb(40, 40, 34)"
+      },
+      "restored": true
+    },
+    "overflow": false
+  },
+  "1440": {
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "fullPage": "home-1440.png",
+    "selected": {
+      "header": {
+        "x": 96,
+        "y": 807,
+        "w": 1248,
+        "h": 116
+      },
+      "h2": {
+        "x": 96,
+        "y": 831,
+        "w": 1248,
+        "h": 34
+      },
+      "intro": {
+        "x": 96,
+        "y": 873,
+        "w": 1248,
+        "h": 26
+      },
+      "h2css": {
+        "font-size": "28px",
+        "line-height": "34px"
+      },
+      "introcss": {
+        "font-size": "16px",
+        "line-height": "26px",
+        "max-width": "none"
+      }
+    },
+    "hero": {
+      "greeting": {
+        "font-size": "19px",
+        "line-height": "30px"
+      },
+      "h1": {
+        "font-size": "64px",
+        "line-height": "72px",
+        "letter-spacing": "-2.4px"
+      },
+      "role": {
+        "font-size": "27px",
+        "line-height": "38px"
+      },
+      "boxes": {
+        "intro": {
+          "x": 96,
+          "y": 147,
+          "w": 600,
+          "h": 480
+        },
+        "greeting": {
+          "x": 96,
+          "y": 147,
+          "w": 51,
+          "h": 30
+        },
+        "h1": {
+          "x": 96,
+          "y": 193,
+          "w": 478.3,
+          "h": 144
+        },
+        "role": {
+          "x": 96,
+          "y": 353,
+          "w": 364.3,
+          "h": 76
+        },
+        "desc": {
+          "x": 96,
+          "y": 445,
+          "w": 560,
+          "h": 54
+        },
+        "actions": {
+          "x": 96,
+          "y": 515,
+          "w": 304.2,
+          "h": 48
+        },
+        "socials": {
+          "x": 96,
+          "y": 579,
+          "w": 228.6,
+          "h": 48
+        },
+        "workspace": {
+          "x": 744,
+          "y": 122,
+          "w": 600,
+          "h": 530
+        },
+        "caption": {
+          "x": 744,
+          "y": 630,
+          "w": 600,
+          "h": 22
+        },
+        "context": {
+          "x": 96,
+          "y": 684,
+          "w": 1248,
+          "h": 100
+        }
+      }
+    },
+    "experience": {
+      "org": {
+        "font-size": "24px",
+        "line-height": "32px",
+        "letter-spacing": "-0.288px",
+        "color": "rgb(38, 56, 47)",
+        "font-family": "instrument, \"instrument Fallback\", sans-serif"
+      },
+      "role": {
+        "font-size": "16px",
+        "line-height": "26px",
+        "color": "rgb(101, 96, 87)"
+      },
+      "period": {
+        "font-size": "14px",
+        "line-height": "22px",
+        "font-weight": "500",
+        "color": "rgb(101, 96, 87)"
+      },
+      "boxes": {
+        "trigger0": {
+          "x": 520,
+          "y": 1087,
+          "w": 824,
+          "h": 115
+        },
+        "org": {
+          "x": 520,
+          "y": 1111,
+          "w": 196.7,
+          "h": 32
+        },
+        "role": {
+          "x": 520,
+          "y": 1151,
+          "w": 196.7,
+          "h": 26
+        },
+        "period": {
+          "x": 1253.4,
+          "y": 1111,
+          "w": 90.6,
+          "h": 66
+        },
+        "trigger1": {
+          "x": 520,
+          "y": 1202,
+          "w": 824,
+          "h": 114
+        }
+      },
+      "borders": [
+        {
+          "border-bottom-width": "1px",
+          "border-bottom-color": "rgb(200, 194, 183)"
+        },
+        {
+          "border-bottom-width": "0px"
+        }
+      ]
+    },
+    "about": {
+      "label": {
+        "x": 96,
+        "y": 629,
+        "w": 1248,
+        "h": 24
+      },
+      "statement": {
+        "x": 96,
+        "y": 685,
+        "w": 456,
+        "h": 100
+      },
+      "narrative": {
+        "x": 720,
+        "y": 685,
+        "w": 624,
+        "h": 146
+      },
+      "link": {
+        "x": 720,
+        "y": 714,
+        "w": 125.7,
+        "h": 48
+      },
+      "location": {
+        "x": 96,
+        "y": 809,
+        "w": 456,
+        "h": 22
+      }
+    },
+    "focus": {
+      "tabsToTrigger": 13,
+      "trigger": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "rgb(75, 89, 68)",
+        "outline-offset": "3px"
+      },
+      "triggerFocusVisible": true,
+      "closeFocused": true,
+      "closeFocusVisible": true,
+      "close": {
+        "outline-style": "solid",
+        "outline-width": "2px",
+        "outline-color": "rgb(75, 89, 68)",
+        "outline-offset": "3px",
+        "min-width": "48px",
+        "min-height": "48px"
+      },
+      "closeBox": {
+        "x": 966.1,
+        "y": 364,
+        "w": 57.9,
+        "h": 48
+      },
+      "dialogBox": {
+        "x": 368,
+        "y": 324,
+        "w": 704,
+        "h": 252
+      },
+      "dialogCss": {
+        "background-color": "rgb(246, 244, 239)",
+        "border-radius": "4px"
+      },
+      "overlay": {
+        "background-color": "rgb(40, 40, 34)"
+      },
+      "restored": false
+    },
+    "overflow": false
+  }
+}

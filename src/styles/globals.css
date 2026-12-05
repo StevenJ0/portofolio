@@ -30,13 +30,13 @@ body {
 }
 
 /* ─── Custom scrollbar ──────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb {
+html:not(:has(.editorial))::-webkit-scrollbar, html:not(:has(.editorial)) ::-webkit-scrollbar { width: 6px; }
+html:not(:has(.editorial))::-webkit-scrollbar-track, html:not(:has(.editorial)) ::-webkit-scrollbar-track { background: #0a0a0a; }
+html:not(:has(.editorial))::-webkit-scrollbar-thumb, html:not(:has(.editorial)) ::-webkit-scrollbar-thumb {
   background: linear-gradient(to bottom, #e8a020, #c4851a);
   border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover { background: #f5b942; }
+html:not(:has(.editorial))::-webkit-scrollbar-thumb:hover, html:not(:has(.editorial)) ::-webkit-scrollbar-thumb:hover { background: #f5b942; }
 
 /* ─── Typography ────────────────────────────────────────────── */
 h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.02em; }

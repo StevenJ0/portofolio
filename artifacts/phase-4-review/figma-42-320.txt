@@ -1,0 +1,69 @@
+export default function V3UpdatedSelectedWorkDesktop() {
+  return (
+    <div className="content-stretch flex flex-col items-start px-[var(--space-96,96px)] relative size-full" data-node-id="42:320" data-name="V3 — Updated Selected Work / Desktop">
+      <a className="content-stretch cursor-pointer flex flex-col gap-[var(--space-8,8px)] items-start pb-[var(--space-24,24px)] pt-[var(--space-16,16px)] relative shrink-0 w-[1248px]" href="https://www.figma.com/proto/P6SJwPCrd4SO63pHiVV8mN?page-id=48%3A621&node-id=48-1033&scaling=scale-down" data-node-id="42:321" target="_self" data-name="Project link / Chatbot KKN UNDIP">
+        <div className="content-stretch flex gap-[var(--space-16,16px)] items-center overflow-clip relative shrink-0 w-full" data-node-id="I42:321;42:92" data-name="Title and optional year">
+          <p className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Medium'] font-medium leading-[32px] min-w-px relative text-[24px] text-[color:var(--color-forest,#26382f)] text-left tracking-[-0.288px]" data-node-id="I42:321;42:93" style={{ fontVariationSettings: '"wdth" 100' }}>
+            Chatbot KKN UNDIP
+          </p>
+        </div>
+        <p className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-[26px] max-w-[680px] relative shrink-0 text-[16px] text-[color:var(--color-muted,#656057)] text-left w-[680px]" data-node-id="I42:321;42:95" style={{ fontVariationSettings: '"wdth" 100' }}>
+          An AI assistant that helps students find KKN procedures through source-grounded answers.
+        </p>
+      </a>
+      <a className="content-stretch cursor-pointer flex flex-col gap-[var(--space-8,8px)] items-start pb-[var(--space-24,24px)] pt-[var(--space-16,16px)] relative shrink-0 w-[1248px]" href="https://www.figma.com/proto/P6SJwPCrd4SO63pHiVV8mN?page-id=48%3A621&node-id=48-766&scaling=scale-down" data-node-id="42:326" target="_self" data-name="Project link / WalletX">
+        <div className="content-stretch flex gap-[var(--space-16,16px)] items-center overflow-clip relative shrink-0 w-full" data-node-id="I42:326;42:92" data-name="Title and optional year">
+          <p className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Medium'] font-medium leading-[32px] min-w-px relative text-[24px] text-[color:var(--color-forest,#26382f)] text-left tracking-[-0.288px]" data-node-id="I42:326;42:93" style={{ fontVariationSettings: '"wdth" 100' }}>
+            WalletX
+          </p>
+        </div>
+        <p className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-[26px] max-w-[680px] relative shrink-0 text-[16px] text-[color:var(--color-muted,#656057)] text-left w-[680px]" data-node-id="I42:326;42:95" style={{ fontVariationSettings: '"wdth" 100' }}>
+          A personal finance assistant built with Go, Telegram, and applied AI.
+        </p>
+      </a>
+      <a className="content-stretch cursor-pointer flex flex-col gap-[var(--space-8,8px)] items-start pb-[var(--space-24,24px)] pt-[var(--space-16,16px)] relative shrink-0 w-[1248px]" href="https://www.figma.com/proto/P6SJwPCrd4SO63pHiVV8mN?page-id=48%3A621&node-id=48-1071&scaling=scale-down" data-node-id="42:331" target="_self" data-name="Project link / FTTH Monitoring Dashboard">
+        <div className="content-stretch flex gap-[var(--space-16,16px)] items-center overflow-clip relative shrink-0 w-full" data-node-id="I42:331;42:92" data-name="Title and optional year">
+          <p className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Medium'] font-medium leading-[32px] min-w-px relative text-[24px] text-[color:var(--color-forest,#26382f)] text-left tracking-[-0.288px]" data-node-id="I42:331;42:93" style={{ fontVariationSettings: '"wdth" 100' }}>
+            FTTH Monitoring Dashboard
+          </p>
+        </div>
+        <p className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-[26px] max-w-[680px] relative shrink-0 text-[16px] text-[color:var(--color-muted,#656057)] text-left w-[680px]" data-node-id="I42:331;42:95" style={{ fontVariationSettings: '"wdth" 100' }}>
+          An operational dashboard for fiber network projects, built during my Telkom Indonesia internship.
+        </p>
+      </a>
+      <a className="content-stretch cursor-pointer flex flex-col gap-[var(--space-8,8px)] items-start pb-[var(--space-24,24px)] pt-[var(--space-16,16px)] relative shrink-0 w-[1248px]" href="https://www.figma.com/proto/P6SJwPCrd4SO63pHiVV8mN?page-id=48%3A621&node-id=48-1109&scaling=scale-down" data-node-id="42:336" target="_self" data-name="Project link / InvestSense AI">
+        <div className="content-stretch flex gap-[var(--space-16,16px)] items-center overflow-clip relative shrink-0 w-full" data-node-id="I42:336;42:92" data-name="Title and optional year">
+          <p className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Medium'] font-medium leading-[32px] min-w-px relative text-[24px] text-[color:var(--color-forest,#26382f)] text-left tracking-[-0.288px]" data-node-id="I42:336;42:93" style={{ fontVariationSettings: '"wdth" 100' }}>
+            InvestSense AI
+          </p>
+        </div>
+        <p className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-[26px] max-w-[680px] relative shrink-0 text-[16px] text-[color:var(--color-muted,#656057)] text-left w-[680px]" data-node-id="I42:336;42:95" style={{ fontVariationSettings: '"wdth" 100' }}>
+          An investment analytics platform connecting market data, backend services, and AI.
+        </p>
+      </a>
+      <div className="content-stretch flex flex-col items-start overflow-clip pb-[var(--space-64,64px)] pt-[var(--space-16,16px)] relative shrink-0 w-[1248px]" data-node-id="42:341" data-name="Archive access">
+        <a className="content-stretch cursor-pointer flex h-[48px] items-center min-w-[48px] relative rounded-[var(--radius-control,2px)] shrink-0" href="https://www.figma.com/proto/P6SJwPCrd4SO63pHiVV8mN?page-id=48%3A621&node-id=48-712&scaling=scale-down" data-node-id="42:342" target="_self" data-name="Action / View all projects">
+          <p className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['Instrument_Sans:Medium'] font-medium leading-[24px] relative shrink-0 text-[16px] text-[color:var(--color-olive,#4b5944)] text-left underline whitespace-nowrap" data-node-id="I42:342;23:117" style={{ fontVariationSettings: '"wdth" 100' }}>
+            View all projects
+          </p>
+        </a>
+      </div>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+These styles are contained in the design: V3 / Projects UI / Project title: Font(family: "Instrument Sans", style: Medium, size: 24, weight: 500, lineHeight: 32, letterSpacing: -1.2000000476837158), V3 / Projects UI / Description: Font(family: "Instrument Sans", style: Regular, size: 16, weight: 400, lineHeight: 26, letterSpacing: 0), V3 / Projects UI / Link: Font(family: "Instrument Sans", style: Medium, size: 16, weight: 500, lineHeight: 24, letterSpacing: 0).
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## V3 / Action
+**Node ID:** 23:103
+
+48 px minimum hit area. Kind: Primary, Secondary, Link. State: Default, Hover, Focus. Label is editable. Wire destinations per placed instance; focus is a specified visual state.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

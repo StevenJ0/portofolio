@@ -1,0 +1,22 @@
+[
+    {
+        "Path":  "/article-preview",
+        "Status":  404
+    },
+    {
+        "Path":  "/article-preview?preview=true",
+        "Status":  404
+    },
+    {
+        "Path":  "/shell-preview",
+        "Status":  404
+    },
+    {
+        "Path":  "/images/walletx.png",
+        "Status":  200
+    },
+    {
+        "Path":  "/images/web-dashboard-ftth.png",
+        "Status":  200
+    }
+]

@@ -1,0 +1,70 @@
+{
+  "scrollbar": {
+    "thumb": "linear-gradient(rgb(232, 160, 32), rgb(196, 133, 26))",
+    "track": "rgb(10, 10, 10)"
+  },
+  "tabs": [
+    {
+      "text": "Skip to content",
+      "outline": "2px solid rgb(75, 89, 68)"
+    },
+    {
+      "text": "steven.",
+      "outline": "2px solid rgb(75, 89, 68)"
+    },
+    {
+      "text": "Work",
+      "outline": "2px solid rgb(75, 89, 68)"
+    },
+    {
+      "text": "Experience",
+      "outline": "2px solid rgb(75, 89, 68)"
+    },
+    {
+      "text": "About",
+      "outline": "2px solid rgb(75, 89, 68)"
+    },
+    {
+      "text": "Now",
+      "outline": "2px solid rgb(75, 89, 68)"
+    }
+  ],
+  "colors": [
+    {
+      "s": ".editorial",
+      "color": "rgb(40, 40, 34)",
+      "bg": "rgb(246, 244, 239)"
+    },
+    {
+      "s": ".editorial-location",
+      "color": "rgb(101, 96, 87)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "s": ".editorial-email",
+      "color": "rgb(75, 89, 68)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "s": ".editorial-action-primary",
+      "color": "rgb(246, 244, 239)",
+      "bg": "rgb(38, 56, 47)"
+    },
+    {
+      "s": ".editorial-action-secondary",
+      "color": "rgb(40, 40, 34)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "s": ".editorial-footer",
+      "color": "rgb(101, 96, 87)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "s": ".editorial-nav a",
+      "color": "rgb(40, 40, 34)",
+      "bg": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "cache": "public, max-age=31536000, immutable"
+}

@@ -1,0 +1,71 @@
+type V3ExperienceNarrativeBlockProps = {
+  className?: string;
+  body?: string;
+  label?: string;
+  layout?: "Structured";
+};
+
+function V3ExperienceNarrativeBlock({ className, body = "Field divisions needed a way to track FTTH projects while working with slow client networks. Internal operational information also had to stay restricted to authorized users.", label = "The problem", layout = "Structured" }: V3ExperienceNarrativeBlockProps) {
+  return (
+    <div className={className || "[word-break:break-word] content-stretch flex gap-[var(--space-24,24px)] items-start relative w-[608px]"} data-node-id="100:151">
+      <p className="font-['Instrument_Sans:Medium'] font-medium leading-[22px] relative shrink-0 text-[14px] text-[color:var(--color-olive,#4b5944)] w-[112px]" data-node-id="100:152" style={{ fontVariationSettings: '"wdth" 100' }}>
+        {label}
+      </p>
+      <p className="flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[28px] min-w-px relative text-[17px] text-[color:var(--color-ink,#282822)]" data-node-id="100:153" style={{ fontVariationSettings: '"wdth" 100' }}>
+        {body}
+      </p>
+    </div>
+  );
+}
+
+export default function OverlayTelkomIndonesiaDesktop() {
+  return (
+    <div className="relative size-full" data-node-id="104:138" data-name="Overlay / Telkom Indonesia / Desktop">
+      <button className="absolute bg-[var(--color-ink,#282822)] block cursor-pointer h-[900px] left-0 top-0 w-[1440px]" data-node-id="104:139" data-name="Outside click — close modal" />
+      <div className="absolute bg-[var(--color-canvas,#f6f4ef)] border border-[var(--color-line,#c8c2b7)] border-solid content-stretch flex flex-col gap-[var(--space-32,32px)] items-start left-[368px] overflow-clip px-[var(--space-48,48px)] py-[var(--space-40,40px)] rounded-[4px] top-[156px] w-[704px]" data-node-id="104:140" data-name="Telkom Indonesia / editorial modal">
+        <div className="content-stretch flex gap-[var(--space-24,24px)] items-start overflow-clip relative shrink-0 w-[608px]" data-node-id="I104:140;102:195" data-name="Organization and close">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[var(--space-4,4px)] items-start overflow-clip relative shrink-0 w-[536px]" data-node-id="I104:140;102:196" data-name="Identity">
+            <p className="font-['Instrument_Sans:Medium'] font-medium leading-[34px] relative shrink-0 text-[28px] text-[color:var(--color-ink,#282822)] tracking-[-0.42px] w-[536px]" data-node-id="I104:140;102:197" style={{ fontVariationSettings: '"wdth" 100' }}>
+              Telkom Indonesia
+            </p>
+            <p className="font-['Instrument_Sans:Regular'] font-normal leading-[26px] relative shrink-0 text-[16px] text-[color:var(--color-muted,#656057)] w-[536px]" data-node-id="I104:140;102:198" style={{ fontVariationSettings: '"wdth" 100' }}>
+              Full Stack Developer Intern
+            </p>
+            <p className="font-['Instrument_Sans:Medium'] font-medium leading-[22px] relative shrink-0 text-[14px] text-[color:var(--color-muted,#656057)] w-[536px]" data-node-id="I104:140;102:199" style={{ fontVariationSettings: '"wdth" 100' }}>
+              January — February 2026
+            </p>
+          </div>
+          <button className="content-stretch cursor-pointer flex items-center justify-center relative shrink-0 size-[48px]" data-node-id="I104:140;102:200" data-name="Close">
+            <p className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['Instrument_Sans:Medium'] font-medium leading-[24px] relative shrink-0 text-[16px] text-[color:var(--color-muted,#656057)] text-left underline whitespace-nowrap" data-node-id="I104:140;102:200;100:159" style={{ fontVariationSettings: '"wdth" 100' }}>
+              Close
+            </p>
+          </button>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--space-24,24px)] items-start overflow-clip relative shrink-0 w-[608px]" data-node-id="I104:140;102:202" data-name="Three-part narrative">
+          <V3ExperienceNarrativeBlock className="[word-break:break-word] content-stretch flex gap-[var(--space-24,24px)] items-start relative shrink-0 w-[608px]" />
+          <V3ExperienceNarrativeBlock body="I developed the monitoring dashboard with defensive UX and error handling, then integrated a Telegram bot with database-backed phone-number authentication." className="[word-break:break-word] content-stretch flex gap-[var(--space-24,24px)] items-start relative shrink-0 w-[608px]" label="My solution" />
+          <V3ExperienceNarrativeBlock body="The deliverable combined project tracking and authenticated Telegram access. The work gave me practical experience connecting field requirements, interface behavior, and access-control decisions." className="[word-break:break-word] content-stretch flex gap-[var(--space-24,24px)] items-start relative shrink-0 w-[608px]" label="The outcome" />
+        </div>
+        <a className="[word-break:break-word] block cursor-pointer font-['Instrument_Sans:Medium'] font-medium leading-[0] relative shrink-0 text-[16px] text-[color:var(--color-olive,#4b5944)] w-[608px]" href="https://www.figma.com/proto/P6SJwPCrd4SO63pHiVV8mN?page-id=45%3A93&node-id=48-256&scaling=scale-down" data-node-id="I104:140;102:212" style={{ fontVariationSettings: '"wdth" 100' }} target="_self">
+          <p className="[text-underline-position:from-font] decoration-from-font decoration-solid leading-[24px] underline">FTTH Monitoring Dashboard</p>
+        </a>
+      </div>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+These styles are contained in the design: V3 / Projects UI / Heading: Font(family: "Instrument Sans", style: Medium, size: 28, weight: 500, lineHeight: 34, letterSpacing: -1.5), V3 / Projects UI / Description: Font(family: "Instrument Sans", style: Regular, size: 16, weight: 400, lineHeight: 26, letterSpacing: 0), V3 / Projects UI / Year: Font(family: "Instrument Sans", style: Medium, size: 14, weight: 500, lineHeight: 22, letterSpacing: 0), V3 / Projects UI / Link: Font(family: "Instrument Sans", style: Medium, size: 16, weight: 500, lineHeight: 24, letterSpacing: 0), V3 / About UI / Body mobile: Font(family: "Instrument Sans", style: Regular, size: 17, weight: 400, lineHeight: 28, letterSpacing: 0).
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Viewport=Desktop
+**Node ID:** 102:194
+
+Editorial Experience reading surface. Header and related project text properties; three nested narrative blocks. Desktop structured; mobile stacked with scrollable body and persistent close.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.
