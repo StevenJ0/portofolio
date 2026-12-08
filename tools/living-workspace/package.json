@@ -1,0 +1,26 @@
+{
+  "name": "living-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Procedural clay scene for the homepage 'Living Workspace' loop. Separate from the Next.js site.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts LivingWorkspaceStill --gl=angle",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.6.0"
+  }
+}

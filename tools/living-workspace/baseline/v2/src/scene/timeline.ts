@@ -1,0 +1,308 @@
+import { Easing, interpolate } from 'remotion';
+import { CHAIR_BACK, CHAIR_IN, CUP_GRIP, CUP_H, CUP_HOME, CUP_REACH, CUP_TRAY, DESK, KEYBOARD, MACHINE, SPOUT, CABINET, type ChairPose } from './layout';
+import { BODY, FOOT_Y, rig, type Pose } from './rig';
+import { add, angleDelta, clamp01, forward, lerp, lerp3, local, right, scale, v, type V3 } from './vec';
+
+export type { Pose };
+export const FPS = 30;
+export const LOOP_FRAMES = 720;
+
+const ease = Easing.inOut(Easing.sin);
+const easeOut = Easing.out(Easing.cubic);
+const easeIn = Easing.in(Easing.quad);
+const ramp = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
+
+// ── Places and facings ───────────────────────────────────────────────────────
+const STAND_Y = 1.0;
+const SIT_Y = 0.58;
+/** Pelvis sitting on a chair, over the column. */
+const seatAt = (c: ChairPose): V3 => [c.x, SIT_Y, c.z];
+const THETA_SIT = Math.PI;
+const THETA_BACK = Math.PI - CHAIR_BACK.yaw;
+const THETA_DESK = Math.PI - 0.2; // reaching left for the cup
+/** Standing spot after rising: beside the keyboard, so the body does not cover it from the camera. */
+const S1: V3 = v(-0.63, STAND_Y, -0.2);
+const THETA_S1 = Math.PI - 0.1;
+const COFFEE: V3 = v(MACHINE.x - 0.12, STAND_Y, -0.975);
+const THETA_COFFEE = (3 * Math.PI) / 2;
+export const CUP_REST_YAW = { home: THETA_DESK, tray: THETA_COFFEE };
+
+// ── Hands ────────────────────────────────────────────────────────────────────
+const TIP_REST = { l: v(-1.0, KEYBOARD.keyTop + BODY.fingerR, 0.03), r: v(-1.0, KEYBOARD.keyTop + BODY.fingerR, -0.19) };
+const palmFromTip = (tip: V3): V3 => add(tip, v(0.072, 0.045, 0));
+const PALM_TYPE = { l: palmFromTip(TIP_REST.l), r: palmFromTip(TIP_REST.r) };
+/** Palm position that grips a cup whose bottom is at `cup`, approached from facing `yaw`. */
+export const gripPalm = (cup: V3, yaw: number): V3 => add(add(cup, v(0, CUP_GRIP, 0)), scale(forward(yaw), -CUP_REACH));
+const carry = (p: V3, yaw: number): V3 => local(p, yaw, 0.27, p[1] > 0.8 ? 0.2 : 0.24, -0.14);
+const hang = (p: V3, yaw: number, side: number): V3 => local(p, yaw, 0.04, -0.27, 0.185 * side);
+const onThigh = (p: V3, yaw: number, side: number): V3 => local([p[0], 0.69, p[2]], yaw, 0.22, 0, 0.1 * side);
+/** Right palm holding the front edge of the desk top (fingers over the top). */
+const DESK_EDGE_R: V3 = v(-0.83, DESK.top + 0.025, -0.42);
+const BUTTON_PALM: V3 = v(MACHINE.x + 0.06, CABINET.top + 0.37, MACHINE.z + 0.27);
+
+// ── Key poses (feet are solved separately from the step plan) ────────────────
+const P = (o: Partial<Pose>): Pose => ({
+  pelvis: seatAt(CHAIR_IN), yaw: THETA_SIT, lean: 0.28, headPitch: -0.22, headYaw: 0,
+  handL: PALM_TYPE.l, handR: PALM_TYPE.r, tipL: TIP_REST.l, tipR: TIP_REST.r, typeW: 0, curlL: 0.2, curlR: 0.2,
+  footL: v(0, 0, 0), footR: v(0, 0, 0), liftL: 0, liftR: 0, footYawL: 0, footYawR: 0, pitchL: 0, pitchR: 0,
+  chair: CHAIR_IN, cupTilt: 0, fill: 0.6, ...o,
+});
+const TYPING = P({});
+const GLANCE = P({ headYaw: 1.05, headPitch: -0.06 });
+const thinkBase = P({ lean: 0.06, headPitch: -0.3, headYaw: 0.5, handL: onThigh(seatAt(CHAIR_IN), THETA_SIT, -1), curlL: 0.4 });
+const chin = (() => { const j = rig(thinkBase); return add(add(j.head, scale(j.f, 0.1)), v(0, -0.15, 0)); })();
+const THINK = { ...thinkBase, handR: chin, curlR: 0.7 };
+const THINK_2 = { ...THINK, headYaw: 0.42, headPitch: -0.24 };
+const reachPelvis = add(seatAt(CHAIR_IN), v(-0.06, 0, 0.06));
+const REACH = P({ pelvis: reachPelvis, yaw: THETA_DESK, lean: 0.42, headPitch: 0.1, handL: gripPalm(CUP_HOME, THETA_DESK), handR: DESK_EDGE_R, curlL: 0.6, curlR: 0.3 });
+const PREP = P({ lean: 0.22, headPitch: 0.02, headYaw: 0.1, handL: lerp3(THINK.handL, add(REACH.handL, v(0.05, 0.08, 0)), 0.6), handR: add(DESK_EDGE_R, v(0.05, 0.06, 0)), curlR: 0.3 });
+const SEAT_BACK = seatAt(CHAIR_BACK);
+const SAT_BACK = P({ pelvis: SEAT_BACK, yaw: THETA_BACK, chair: CHAIR_BACK, lean: 0.12, headPitch: -0.05, handL: carry(SEAT_BACK, THETA_BACK), handR: onThigh(SEAT_BACK, THETA_BACK, 1), curlL: 1, curlR: 0.4 });
+const RISE_PREP = { ...SAT_BACK, lean: 0.5, headPitch: 0.12 };
+const RISE_MID = P({ ...SAT_BACK, pelvis: v(-0.45, 0.8, -0.16), yaw: THETA_S1, lean: 0.42, headPitch: 0.08, handL: carry(v(-0.45, 0.8, -0.16), THETA_S1), handR: hang(v(-0.45, 0.8, -0.16), THETA_S1, 1) });
+const standing = (p: V3, yaw: number, o: Partial<Pose> = {}): Pose => P({ pelvis: p, yaw, lean: 0.05, headPitch: -0.04, handL: carry(p, yaw), handR: hang(p, yaw, 1), chair: CHAIR_BACK, curlL: 1, curlR: 0.2, ...o });
+const STAND1 = standing(S1, THETA_S1);
+const AT_COFFEE = standing(COFFEE, THETA_COFFEE);
+const TRAY_REACH = { ...AT_COFFEE, lean: 0.5, headPitch: 0.2, handL: gripPalm(CUP_TRAY, THETA_COFFEE), curlL: 0.6 };
+/** Waiting for the pour with the left hand resting on the cabinet top. */
+const WATCH = { ...AT_COFFEE, lean: 0.14, headPitch: 0.28, headYaw: 0.05, handL: v(COFFEE[0] - 0.2, CABINET.top + 0.068, CABINET.z1 + 0.07), curlL: 0.7 };
+const sipPalm = (lean: number, headPitch: number): V3 => {
+  const j = rig({ ...AT_COFFEE, lean, headPitch });
+  const mouth = add(add(j.head, scale(j.f, BODY.headR * 0.95)), v(0, -0.05, 0));
+  const top = add(add(mouth, scale(j.f, 0.07)), v(0, -0.01, 0));
+  return add(add(top, v(0, -CUP_H + CUP_GRIP, 0)), scale(j.f, -CUP_REACH));
+};
+const SIP_A = { ...AT_COFFEE, lean: -0.02, headPitch: -0.12, handL: sipPalm(-0.02, -0.12), cupTilt: 0.35 };
+const SIP_B = { ...AT_COFFEE, lean: -0.03, headPitch: -0.16, handL: sipPalm(-0.03, -0.16), cupTilt: 0.5 };
+const LOOK_OUT = { ...AT_COFFEE, headYaw: -0.85, headPitch: 0.02 };
+const SIT_MID = { ...RISE_MID, headPitch: 0.12 };
+const SAT_BACK_RET = { ...SAT_BACK, lean: 0.3 };
+const PULL_PREP = { ...SAT_BACK, lean: 0.45, headPitch: 0.1, handR: DESK_EDGE_R, curlR: 0.3 };
+const SAT_IN = P({ lean: 0.3, headPitch: -0.05, handL: carry(seatAt(CHAIR_IN), THETA_SIT), handR: onThigh(seatAt(CHAIR_IN), THETA_SIT, 1), curlL: 1, curlR: 0.4 });
+const PUT_PREP = { ...REACH, lean: 0.3, handL: add(REACH.handL, v(0.06, 0.07, 0)), handR: onThigh(seatAt(CHAIR_IN), THETA_SIT, 1), curlR: 0.4 };
+const PUT = { ...REACH, handR: onThigh(seatAt(CHAIR_IN), THETA_SIT, 1), curlR: 0.4 };
+const TO_KEYS = P({ lean: 0.26, headPitch: -0.15, handL: add(PALM_TYPE.l, v(0.08, 0.06, 0.04)), handR: add(PALM_TYPE.r, v(0.08, 0.06, -0.02)), curlL: 0.3, curlR: 0.3 });
+
+type Key = [number, Pose, ((k: number) => number)?];
+const KEYS: Key[] = [
+  // 01 Code (0–8 s): typing; a glance to the left shows the profile.
+  [0, TYPING], [128, TYPING], [140, GLANCE], [168, GLANCE], [182, TYPING], [232, TYPING],
+  // 02 Think (8–10 s): lean back, hand to the chin, look up and away.
+  [262, THINK], [290, THINK_2],
+  // 03 Stand (10–12 s): take the cup, push back from the desk (chair rolls with him), rise.
+  [302, PREP], [310, REACH], [314, REACH], [332, SAT_BACK, easeOut], [338, RISE_PREP], [345, RISE_MID], [354, STAND1],
+  // 04 Coffee (12–16 s): walk 354–418; cup onto the tray, press, watch the pour, take the cup.
+  [418, AT_COFFEE], [426, TRAY_REACH], [430, TRAY_REACH], [438, { ...WATCH, lean: 0.2, headPitch: 0.15 }], [452, WATCH], [470, { ...WATCH, headYaw: -0.05 }],
+  [478, TRAY_REACH], [482, TRAY_REACH], [494, AT_COFFEE],
+  // 05 Pause (16–18 s): sip, then look out over the room.
+  [506, SIP_A], [518, SIP_B], [528, { ...AT_COFFEE, headYaw: -0.3 }], [536, LOOK_OUT], [544, LOOK_OUT],
+  // 06 Return (18–21 s): walk 544–606, sit down.
+  [606, STAND1], [616, SIT_MID], [626, SAT_BACK_RET],
+  // 07 Resume (21–24 s): pull the chair in with a hand on the desk edge, put the cup down, type.
+  [630, PULL_PREP], [648, SAT_IN], [656, PUT_PREP], [662, PUT], [666, PUT], [680, TO_KEYS], [696, TYPING], [720, TYPING],
+];
+
+type Walk = { t0: number; t1: number; ctrl: V3; turn: 1 | -1; table?: { s: number[]; p: V3[] } };
+/** Walks follow a quadratic Bézier from the start key to the end key, so the path bends around the chair. */
+const WALKS: Walk[] = [
+  { t0: 354, t1: 418, ctrl: v(-0.6, STAND_Y, -0.8), turn: 1 },  // turn right, along the desk, then across to the machine
+  { t0: 544, t1: 606, ctrl: v(-0.6, STAND_Y, -0.8), turn: -1 }, // turn left, back along the same curve
+];
+const bez = (a: V3, c: V3, b: V3, u: number): V3 => add(add(scale(a, (1 - u) ** 2), scale(c, 2 * u * (1 - u))), scale(b, u * u));
+for (const w of WALKS) {
+  const a = keyAt0(w.t0).pelvis, b = keyAt0(w.t1).pelvis, n = 240;
+  const p: V3[] = [], s: number[] = [0];
+  for (let i = 0; i <= n; i++) { p.push(bez(a, w.ctrl, b, i / n)); if (i) s.push(s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][2] - p[i - 1][2])); }
+  w.table = { s: s.map(x => x / s[n]), p };
+}
+function keyAt0(t: number): Pose { return KEYS.find(([k]) => k === t)![1]; }
+/** Point at arc-length fraction k, and the travel heading there. */
+function along(w: Walk, k: number): { p: V3; heading: number } {
+  const { s, p } = w.table!;
+  let i = s.findIndex(x => x >= k); if (i <= 0) i = 1;
+  const f = (k - s[i - 1]) / Math.max(s[i] - s[i - 1], 1e-9);
+  return { p: lerp3(p[i - 1], p[i], clamp01(f)), heading: Math.atan2(p[i][2] - p[i - 1][2], p[i][0] - p[i - 1][0]) };
+}
+export const HELD: [number, number][] = [[312, 428], [480, 664]];
+
+const tween = (a: Pose, b: Pose, k: number): Pose => ({
+  ...a,
+  pelvis: lerp3(a.pelvis, b.pelvis, k), yaw: lerp(a.yaw, b.yaw, k), lean: lerp(a.lean, b.lean, k),
+  headPitch: lerp(a.headPitch, b.headPitch, k), headYaw: lerp(a.headYaw, b.headYaw, k),
+  handL: lerp3(a.handL, b.handL, k), handR: lerp3(a.handR, b.handR, k), curlL: lerp(a.curlL, b.curlL, k), curlR: lerp(a.curlR, b.curlR, k),
+  chair: { x: lerp(a.chair.x, b.chair.x, k), z: lerp(a.chair.z, b.chair.z, k), yaw: lerp(a.chair.yaw, b.chair.yaw, k) },
+  cupTilt: lerp(a.cupTilt, b.cupTilt, k),
+});
+const keyAt = (t: number): Pose => KEYS.find(([k]) => k === t)![1];
+
+/** Trapezoidal speed profile: accelerate over a, cruise, decelerate over a. */
+const trapezoid = (k: number, a = 0.28) => {
+  const vmax = 1 / (1 - a);
+  if (k <= 0) return 0; if (k >= 1) return 1;
+  if (k < a) return (vmax * k * k) / (2 * a);
+  if (k < 1 - a) return vmax * (a / 2 + (k - a));
+  return 1 - (vmax * (1 - k) ** 2) / (2 * a);
+};
+
+function walkBase(t: number, w: Walk): Pose {
+  const from = keyAt(w.t0), to = keyAt(w.t1);
+  const k = trapezoid((t - w.t0) / (w.t1 - w.t0));
+  const { p, heading } = along(w, k);
+  // unwrap headings: start in the hinted turn direction, then stay continuous along the curve
+  const h0 = along(w, 0).heading, h1 = along(w, 1).heading;
+  const start = from.yaw + (w.turn > 0 ? ((h0 - from.yaw) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) : -(((from.yaw - h0) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI)));
+  const unwrap = (h: number) => start + angleDelta(h0, h);
+  const travel = unwrap(heading), end = unwrap(h1);
+  const TI = 16, TO = 14;
+  const endTarget = end + angleDelta(end, to.yaw); // equals to.yaw for both walks
+  const yaw = travel + (from.yaw - start) * (1 - ease(ramp(t, w.t0, w.t0 + TI))) + (endTarget - end) * ease(ramp(t, w.t1 - TO, w.t1));
+  const q: V3 = [p[0], STAND_Y - 0.012, p[2]]; // a little more knee bend while walking
+  return { ...from, pelvis: q, yaw, lean: 0.07, headPitch: -0.05, headYaw: from.headYaw * (1 - ease(ramp(t, w.t0, w.t0 + 16))), handL: carry(q, yaw), handR: hang(q, yaw, 1), curlL: 1, curlR: 0.2, cupTilt: 0 };
+}
+
+/** Key/walk pose without feet, bob, pins or typing. */
+function basePose(tt: number): Pose {
+  const w = WALKS.find(x => tt > x.t0 && tt < x.t1);
+  if (w) return walkBase(tt, w);
+  let i = KEYS.findIndex(([k]) => k > tt);
+  if (i <= 0) i = KEYS.length - 1;
+  const [t0, p0] = KEYS[i - 1], [t1, p1, e] = KEYS[i];
+  return tween(p0, p1, t1 === t0 ? 1 : (e ?? ease)((tt - t0) / (t1 - t0)));
+}
+
+// ── Feet: every foot movement is a step (lift, carry, plant). A planted foot never moves. ──
+type Plant = { p: V3; yaw: number };
+type Side = 'L' | 'R';
+type Step = { side: Side; t0: number; t1: number; to: Plant; maxLift?: number };
+const stance = (p: V3, yaw: number): Record<Side, Plant> => ({
+  L: { p: local([p[0], FOOT_Y, p[2]], yaw, 0.02, 0, -0.1), yaw },
+  R: { p: local([p[0], FOOT_Y, p[2]], yaw, 0.02, 0, 0.1), yaw },
+});
+const FEET_TYPE: Record<Side, Plant> = { L: { p: v(-0.86, FOOT_Y, 0.0), yaw: THETA_SIT }, R: { p: v(-0.84, FOOT_Y, -0.2), yaw: THETA_SIT } };
+const FEET_S1 = stance(S1, THETA_S1);
+
+/** Steps along a pelvis path: each foot lands where it will sit under the pelvis at mid-stance. */
+function walkSteps(t0: number, tEnd: number, first: Side, n: number, period = 13, swing = 12): Step[] {
+  const out: Step[] = [];
+  for (let k = 0; k < n; k++) {
+    const side: Side = (k % 2 === 0) === (first === 'L') ? 'L' : 'R';
+    const s0 = t0 + k * period;
+    const tau = k >= n - 2 ? tEnd : Math.min(s0 + period + swing / 2, tEnd);
+    const b = basePose(tau);
+    out.push({ side, t0: s0, t1: s0 + swing, to: stance(b.pelvis, b.yaw)[side] });
+  }
+  return out;
+}
+const STEPS: Step[] = [
+  // feet come back under the body while the chair rolls back
+  { side: 'L' as Side, t0: 318, t1: 330, to: FEET_S1.L }, { side: 'R' as Side, t0: 324, t1: 336, to: FEET_S1.R },
+  ...walkSteps(354, 418, 'R', 5),
+  ...walkSteps(544, 606, 'L', 5),
+  // after pulling the chair in, feet step forward under the desk again
+  { side: 'L' as Side, t0: 640, t1: 652, to: FEET_TYPE.L, maxLift: 0.03 }, { side: 'R' as Side, t0: 646, t1: 658, to: FEET_TYPE.R, maxLift: 0.03 },
+].sort((a, b) => a.t0 - b.t0);
+export const STEP_PLAN = STEPS;
+
+function footAt(side: Side, t: number) {
+  let cur = FEET_TYPE[side];
+  for (const s of STEPS) {
+    if (s.side !== side) continue;
+    if (t >= s.t1) { cur = s.to; continue; }
+    if (t > s.t0) {
+      const k = (t - s.t0) / (s.t1 - s.t0);
+      const kh = ease(clamp01((k - 0.12) / 0.76)); // the foot lifts before it travels and lands before it stops
+      const d = Math.hypot(s.to.p[0] - cur.p[0], s.to.p[2] - cur.p[2]);
+      const h = Math.min(s.maxLift ?? 0.07, 0.025 + 0.22 * d);
+      return { p: lerp3(cur.p, s.to.p, kh), yaw: cur.yaw + angleDelta(cur.yaw, s.to.yaw) * kh, lift: h * Math.sin(Math.PI * k), pitch: Math.min(1, d / 0.25) * 0.32 * Math.sin(2 * Math.PI * k), k };
+    }
+    break;
+  }
+  return { p: cur.p, yaw: cur.yaw, lift: 0, pitch: 0, k: -1 };
+}
+
+// ── Hand pins: a hand held on a world point (desk edge, machine button) while the body moves. ──
+type Pin = { hand: Side; t0: number; t1: number; at: V3; bin: number; bout: number };
+export const PINS: Pin[] = [
+  { hand: 'R', t0: 306, t1: 318, at: DESK_EDGE_R, bin: 6, bout: 8 },
+  { hand: 'R', t0: 440, t1: 446, at: BUTTON_PALM, bin: 6, bout: 7 },
+  { hand: 'R', t0: 628, t1: 644, at: DESK_EDGE_R, bin: 4, bout: 8 },
+];
+const pinWeight = (t: number, p: Pin) => t < p.t0 - p.bin ? 0 : t < p.t0 ? ease((t - (p.t0 - p.bin)) / p.bin) : t <= p.t1 ? 1 : t < p.t1 + p.bout ? 1 - ease((t - p.t1) / p.bout) : 0;
+
+const periodic = (t: number, period: number, offset = 0) => Math.sin((2 * Math.PI * t) / period + offset);
+const smooth = (a: number, b: number, x: number) => { const k = clamp01((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+export const typingWeight = (t: number) => interpolate(t, [0, 228, 244, 686, 702, 720], [1, 1, 0, 0, 1, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+/** Animation time: the last frame maps onto t = 720 ≡ t = 0, so frame 0 and the last frame are identical. */
+export const timeOf = (frame: number) => (frame * LOOP_FRAMES) / (LOOP_FRAMES - 1);
+
+export function fillAt(t: number) {
+  return interpolate(t, [450, 476, 506, 520], [0.6, 0.92, 0.92, 0.6], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease });
+}
+/** Coffee stream from the spout into the cup on the tray: [top y, bottom y], or null. */
+export function streamAt(t: number): [number, number] | null {
+  const surface = CUP_TRAY[1] + CUP_H * Math.min(fillAt(t), 0.95);
+  const top = SPOUT[1];
+  if (t < 446 || t > 476) return null;
+  if (t < 450) return [top, lerp(top, surface, easeIn((t - 446) / 4))];
+  if (t <= 472) return [top, surface];
+  return [lerp(top, surface, easeIn((t - 472) / 4)), surface];
+}
+
+export function poseAt(t: number): Pose {
+  const tt = Math.min(Math.max(t, 0), LOOP_FRAMES);
+  let pose = basePose(tt);
+  // feet
+  const fl = footAt('L', tt), fr = footAt('R', tt);
+  pose = { ...pose, footL: fl.p, footR: fr.p, liftL: fl.lift, liftR: fr.lift, footYawL: fl.yaw, footYawR: fr.yaw, pitchL: fl.pitch, pitchR: fr.pitch };
+  // standing: the pelvis rises over the stance leg and shifts onto it; the free arm swings against the legs
+  const standW = clamp01((pose.pelvis[1] - 0.86) / 0.1);
+  if (standW > 0) {
+    const r = right(pose.yaw), f = forward(pose.yaw);
+    let p = pose.pelvis;
+    for (const [s, sign] of [[fl, 1], [fr, -1]] as const) if (s.k >= 0) {
+      const a = Math.sin(Math.PI * s.k);
+      p = add(add(p, v(0, 0.012 * a * standW, 0)), scale(r, sign * 0.012 * a * standW));
+    }
+    const offR = (pose.footR[0] - p[0]) * f[0] + (pose.footR[2] - p[2]) * f[2];
+    pose = { ...pose, pelvis: p, handR: add(pose.handR, scale(f, -0.45 * offR * standW)) };
+  }
+  // pins
+  for (const pin of PINS) {
+    const w = pinWeight(tt, pin);
+    if (w <= 0) continue;
+    if (pin.hand === 'R') pose = { ...pose, handR: lerp3(pose.handR, pin.at, w), curlR: lerp(pose.curlR, 0.3, w) };
+    else pose = { ...pose, handL: lerp3(pose.handL, pin.at, w) };
+  }
+  // typing: fingertips rest on the key tops and lift a few millimetres at irregular moments
+  const typing = typingWeight(tt);
+  if (typing > 0) {
+    const tip = (base: V3, o: number) => {
+      const n = 0.5 * periodic(tt, 16, o) + 0.3 * periodic(tt, 24, o * 1.7 + 0.4) + 0.2 * periodic(tt, 36, o * 2.3 + 1.1) + 0.15 * periodic(tt, 10, o * 0.7 + 2.0);
+      const lift = 0.006 * smooth(0.35, 0.95, n);
+      return add(base, v(0.012 * periodic(tt, 90, o) + 0.005 * periodic(tt, 40, o + 1), lift, 0.022 * periodic(tt, 120, o + 0.5) + 0.009 * periodic(tt, 45, o + 2)));
+    };
+    const tipL = tip(TIP_REST.l, 0.0), tipR = tip(TIP_REST.r, 2.3);
+    const palmL = add(palmFromTip([tipL[0], TIP_REST.l[1], tipL[2]]), v(0, 0.004 * periodic(tt, 30, 0.6), 0));
+    const palmR = add(palmFromTip([tipR[0], TIP_REST.r[1], tipR[2]]), v(0, 0.004 * periodic(tt, 30, 2.1), 0));
+    pose = { ...pose, tipL, tipR, typeW: typing, handL: lerp3(pose.handL, palmL, typing), handR: lerp3(pose.handR, palmR, typing),
+      headPitch: pose.headPitch + typing * 0.025 * periodic(tt, 45, 0.3), headYaw: pose.headYaw + typing * 0.05 * periodic(tt, 240, 0.8) };
+  }
+  // breathing, always on
+  pose = { ...pose, lean: pose.lean + 0.01 * periodic(tt, 90), fill: fillAt(tt) };
+  return pose;
+}
+
+export type CupState = { held: boolean; rest: V3; restYaw: number };
+export function cupAt(t: number): CupState {
+  const tt = Math.min(Math.max(t, 0), LOOP_FRAMES);
+  const held = HELD.some(([s, e]) => tt >= s && tt < e);
+  const tray = tt >= 428 && tt < 480;
+  return { held, rest: tray ? CUP_TRAY : CUP_HOME, restYaw: tray ? CUP_REST_YAW.tray : CUP_REST_YAW.home };
+}
+/** Cup pivot (palm) and facing used to draw the cup: held → follows the left palm; resting → fixed. */
+export function cupFrame(t: number, pose: Pose, palmL: V3): { pivot: V3; yaw: number; tilt: number } {
+  const c = cupAt(t);
+  if (c.held) return { pivot: palmL, yaw: pose.yaw, tilt: pose.cupTilt };
+  return { pivot: gripPalm(c.rest, c.restYaw), yaw: c.restYaw, tilt: 0 };
+}
