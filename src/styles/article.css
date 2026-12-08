@@ -1,6 +1,6 @@
 .article-prose { color: var(--editorial-ink); font-family: var(--font-manrope), sans-serif; font-size: 19px; line-height: 30px; overflow-wrap: anywhere; }
 .article-prose > * + * { margin-top: 16px; }
-.article-prose > h2:not(:first-child), .article-prose > aside, .article-prose > pre, .article-prose > figure, .article-prose > .article-table { margin-top: 48px; }
+.article-prose > h2:not(:first-child), .article-prose > aside, .article-prose > pre, .article-prose > figure, .article-prose > .article-table, .article-prose > .article-code { margin-top: 48px; }
 .article-prose h1 { font-size: 64px; line-height: 72px; letter-spacing: -2.4px; font-weight: 600; }
 .article-prose h2 { font-size: 26px; line-height: 35px; letter-spacing: -.6px; font-weight: 600; }
 .article-prose h3 { font-size: 22px; line-height: 30px; font-weight: 600; }
@@ -13,14 +13,35 @@
 .article-prose blockquote { border-left: 2px solid var(--editorial-accent); padding: 8px 0 8px 24px; color: var(--editorial-accent); }
 .article-question { border-left: 2px solid var(--editorial-rule); padding: 8px 0 8px 24px; }
 .article-question-text { font-size: 26px; line-height: 35px; font-weight: 600; letter-spacing: -.6px; color: var(--editorial-accent); }
-.article-question-support { margin-top: 16px; color: var(--editorial-muted); font-size: 14px; line-height: 22px; }
-.article-note { background: var(--editorial-panel); padding: 24px; font-size: 17px; line-height: 27px; }
-.article-note strong { display: block; font-size: 15px; line-height: 22px; margin-bottom: 8px; }
+.article-question-support { letter-spacing: 0; margin-top: 16px; color: var(--editorial-muted); font-size: 14px; line-height: 22px; }
+.article-note { background: var(--editorial-panel); padding: 24px; font-size: 17px; line-height: 27px; letter-spacing: 0; }
+.article-note strong { display: block; color: var(--editorial-accent); font-size: 15px; line-height: 22px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0; }
 .article-figure img { display: block; max-width: 100%; height: auto; }
-.article-figure figcaption { color: var(--editorial-muted); font-size: 14px; line-height: 22px; margin-top: 8px; }
-.article-table { overflow-x: auto; }
+.article-figure figcaption { letter-spacing: 0; color: var(--editorial-muted); font-size: 14px; line-height: 22px; margin-top: 16px; }
+.article-table { overflow-x: auto; letter-spacing: 0; }
 .article-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; overflow-wrap: normal; }
 .article-table code { white-space: nowrap; }
 .article-table th, .article-table td { text-align: left; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--editorial-rule); }
-.article-table th { font-size: 15px; font-weight: 600; }
+.article-table th { color: var(--editorial-muted); font-size: 15px; font-weight: 600; }
+.article-table td { color: var(--editorial-muted); }
+.article-table th:first-child, .article-table td:first-child { width: 46.93%; }
+.article-table th:first-child { color: var(--editorial-accent); }
+.article-table td:first-child { color: var(--editorial-ink); }
+.article-code { padding: 24px; background: var(--editorial-panel); letter-spacing: 0; }
+.article-code-label { font: 500 12px/19px var(--font-plex-mono), monospace; letter-spacing: .1px; color: var(--editorial-accent); }
+.article-prose .article-code pre { margin: 16px 0 0; padding: 0; background: none; font: 400 13px/23px var(--font-plex-mono), monospace; }
+/* Figma places the caption of a code block 48px below it (same rhythm as a new block). */
+.article-prose > .article-caption { margin-top: 48px; color: var(--editorial-muted); font-size: 14px; line-height: 22px; letter-spacing: 0; }
+.article-diagram { display: grid; gap: 16px; letter-spacing: 0; }
+.article-diagram-kicker { font: 500 12px/19px var(--font-plex-mono), monospace; letter-spacing: .1px; color: var(--editorial-accent); }
+.article-prose .article-diagram-map { display: grid; justify-items: center; gap: 12px; padding: 24px; list-style: none; background: var(--editorial-panel); }
+.article-diagram-map li { display: grid; gap: 12px; justify-items: center; width: 100%; max-width: 672px; }
+.article-diagram-node { display: grid; gap: 8px; width: 100%; padding: 16px; border: 1px solid var(--editorial-rule); background: var(--editorial-paper); font-size: 14px; line-height: 22px; color: var(--editorial-muted); }
+.article-diagram-node strong { font-size: 15px; font-weight: 600; color: var(--editorial-ink); }
+.article-diagram-node span { white-space: pre-line; }
+.article-diagram-connector { font: 400 13px/22px var(--font-plex-mono), monospace; color: var(--editorial-accent); text-align: center; }
+.article-diagram figcaption { color: var(--editorial-muted); font-size: 14px; line-height: 22px; }
 @media (max-width: 767px) { .article-prose { font-size: 17px; line-height: 27px; } .article-prose h1 { font-size: 42px; line-height: 49px; letter-spacing: -1.4px; } .article-prose h2 { font-size: 23px; line-height: 31px; } .article-question-text { font-size: 23px; line-height: 31px; letter-spacing: -.5px; } }
+
+/* Figma V3 / BodyLarge (-0.1px tracking) exists on the desktop frames only; mobile body text is untracked 17/27. */
+@media (min-width: 768px) { .article-prose { letter-spacing: -.1px; } }

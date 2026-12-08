@@ -2,146 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Custom Properties ─────────────────────────────────── */
+/* ─── Design tokens (V5 engineering notebook) — single source of truth ─── */
 :root {
-  --bg:      #121212;
-  --surface: #1c1c1c;
-  --border:  #2a2a2a;
-  --text:    #e4e4e7;
-  --muted:   #a0a0a0;
-  --gold:    #e8a020;
-  --gold-hl: #f5b942;
+  --color-canvas: #f6f4ef;
+  --color-paper: #faf8f2;
+  --color-ink: #282822;
+  --color-muted: #656057;
+  --color-olive: #4b5944;
+  --color-forest: #26382f;
+  --color-line: #c8c2b7;
+  --color-sand: #c7b39c;
+  --color-red: #c23b22; /* markers, rails, rules and status tags only — never running text */
+  --color-panel: #e6e0d5; /* pre-V5 hover fill still used by existing controls */
+
+  --font-display: var(--font-manrope), sans-serif;
+  --font-body: var(--font-instrument), sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --hairline: 1px solid var(--color-ink);
+
+  /* Sticky header: meta strip + bar (bar includes its 1px rule). Sections offset their anchors by the sum. */
+  --meta-strip-height: 39px;
+  --site-bar-height: 78px;
+  --site-header-offset: calc(var(--meta-strip-height) + var(--site-bar-height));
 }
+@media (max-width: 767px) { :root { --site-bar-height: 75px; } }
 
 /* ─── Base Reset ────────────────────────────────────────────── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Smooth only once the page has settled (SiteHeader sets data-scroll-ready): a cold-load /#id jump must be instant,
+   or Chromium animates it to an offset computed before the web fonts reflow the text above the target. */
+html[data-scroll-ready] { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html[data-scroll-ready] { scroll-behavior: auto; } }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #121212;
-  color: #e4e4e7;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
   overflow-x: hidden;
   line-height: 1.6;
   min-height: 100vh;
 }
-
-/* ─── Custom scrollbar ──────────────────────────────────────── */
-html:not(:has(.editorial))::-webkit-scrollbar, html:not(:has(.editorial)) ::-webkit-scrollbar { width: 6px; }
-html:not(:has(.editorial))::-webkit-scrollbar-track, html:not(:has(.editorial)) ::-webkit-scrollbar-track { background: #0a0a0a; }
-html:not(:has(.editorial))::-webkit-scrollbar-thumb, html:not(:has(.editorial)) ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #e8a020, #c4851a);
-  border-radius: 4px;
-}
-html:not(:has(.editorial))::-webkit-scrollbar-thumb:hover, html:not(:has(.editorial)) ::-webkit-scrollbar-thumb:hover { background: #f5b942; }
-
-/* ─── Typography ────────────────────────────────────────────── */
-h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.02em; }
-h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
-h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 600; }
-
-/* ─── Pattern ───────────────────────────────────────────────── */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* ─── Gold accent utilities ─────────────────────────────────── */
-.text-gold        { color: #e8a020; }
-.bg-gold          { background-color: #e8a020; }
-.border-gold      { border-color: #e8a020; }
-.shadow-gold      { box-shadow: 0 0 30px rgba(232, 160, 32, 0.2); }
-.hover-gold:hover { color: #f5b942; }
-
-.btn-gold {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: #e8a020;
-  color: #111111;
-  font-weight: 700;
-  padding: 0.75rem 2rem;
-  border-radius: 4px;
-  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
-  letter-spacing: 0.02em;
-}
-.btn-gold:hover {
-  background-color: #f5b942;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(232, 160, 32, 0.35);
-}
-
-.btn-outline-gold {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: transparent;
-  color: #e8a020;
-  border: 1px solid #e8a020;
-  font-weight: 600;
-  padding: 0.625rem 1.5rem;
-  border-radius: 4px;
-  transition: all 0.2s;
-}
-.btn-outline-gold:hover {
-  background-color: rgba(232, 160, 32, 0.1);
-  transform: translateY(-2px);
-}
-
-/* ─── Section divider ───────────────────────────────────────── */
-.section-divider {
-  width: 48px;
-  height: 3px;
-  background: #e8a020;
-  margin-bottom: 1.5rem;
-  border-radius: 2px;
-}
-
-/* ─── Animations ────────────────────────────────────────────── */
-@keyframes blink     { 0%,100% { opacity:1; } 50% { opacity:0; } }
-@keyframes shimmer   { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-@keyframes fadeInUp  { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
-
-.animate-blink       { animation: blink 1s step-end infinite; }
-.animate-fade-in-up  { animation: fadeInUp 0.7s ease-out forwards; }
-
-/* ─── Typing cursor ─────────────────────────────────────────── */
-.typing-text   { position: relative; display: inline-block; }
-.typing-cursor {
-  position: absolute; right: -4px;
-  width: 2px; height: 100%;
-  background-color: #e8a020;
-  animation: blink 1s infinite;
-}
-
-/* ─── Card hover lift ───────────────────────────────────────── */
-.card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-.card-hover:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 60px rgba(232,160,32,0.12);
-  border-color: rgba(232,160,32,0.3);
-}
-
-/* ─── Timeline ──────────────────────────────────────────────── */
-.timeline-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, #e8a020 20%, #e8a020 80%, transparent);
-  transform: translateX(-50%);
-}
-
-/* ─── Mobile ─────────────────────────────────────────────────── */
-@media (min-width: 768px) { /* tablet+ */ }
-@media (min-width: 1024px) { /* desktop+ */ }
-
-

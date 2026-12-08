@@ -1,41 +1,12 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
 import { profile } from '@/content/profile';
+import { sectionVisibility, type SectionVisibility } from '@/content/selectors';
+import { SiteHeader, type Surface } from './site-header';
 import '@/styles/editorial.css';
-
-type Surface = 'home' | 'projects' | 'about';
-
-export function SiteHeader({ surface = 'home' }: { surface?: Surface }) {
-  const navigation = [
-    { label: surface === 'home' ? 'Work' : 'Projects', href: surface === 'home' ? '/#projects' : '/projects', current: surface === 'projects' },
-    { label: 'Experience', href: '/#experience' },
-    { label: 'About', href: surface === 'home' ? '/#about' : '/about', current: surface === 'about' },
-    { label: 'Now', href: '/#now' },
-    { label: 'Résumé', href: profile.resume, resume: true },
-  ];
-
-  return (
-    <header className="editorial-header">
-      <div className="editorial-container editorial-header-inner">
-        <div className="editorial-identity">
-          <Link className="editorial-wordmark" href="/">steven.</Link>
-          <span className="editorial-location">Semarang, ID</span>
-        </div>
-        <nav className="editorial-nav" aria-label="Main navigation">
-          {navigation.map(item => (
-            <a key={item.label} href={item.href} className={item.resume ? 'editorial-nav-resume' : undefined} aria-current={item.current ? 'page' : undefined}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
-  );
-}
 
 export function ContactSection() {
   return (
-    <section className="editorial-contact editorial-container" aria-labelledby="contact-heading">
+    <section id="contact" className="editorial-contact editorial-container" aria-labelledby="contact-heading">
       <div className="editorial-contact-grid">
         <div className="editorial-contact-copy">
           <h2 id="contact-heading">Let’s talk.</h2>
@@ -59,19 +30,19 @@ export function ContactSection() {
 
 export function SiteFooter() {
   return (
-    <footer className="editorial-footer editorial-container">
+    <footer className="site-footer editorial-container">
       <p>© 2026 Steven Jonathan Sihombing</p>
-      <p>Software Engineer · Semarang, Indonesia</p>
-      <a href="#top">Back to top</a>
+      <p>Built with Next.js · Set in Manrope, Instrument Sans &amp; IBM Plex Mono</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
   );
 }
 
-export function SiteShell({ children, surface = 'home' }: { children: ReactNode; surface?: Surface }) {
+export function SiteShell({ children, surface = 'home', visibility = sectionVisibility() }: { children: ReactNode; surface?: Surface; visibility?: SectionVisibility }) {
   return (
     <div className="editorial" id="top">
       <a className="editorial-skip" href="#main-content">Skip to content</a>
-      <SiteHeader surface={surface} />
+      <SiteHeader surface={surface} visibility={visibility} />
       <main id="main-content" tabIndex={-1}>{children}</main>
       <ContactSection />
       <SiteFooter />

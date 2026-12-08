@@ -1,21 +1,56 @@
-.about-page { padding-top: 40px; font-family: var(--font-instrument), sans-serif; }
-.about-intro { width: min(calc(100% - 2 * var(--editorial-gutter)), var(--editorial-intro)); margin-inline: auto; padding: 64px 0 16px; display: grid; justify-items: start; gap: 24px; }
-.about-intro h1 { font-size: 48px; line-height: 56px; letter-spacing: -.02em; font-weight: 500; }
-.about-lead { max-width: 720px; font-size: 22px; line-height: 34px; letter-spacing: -.005em; }
-.about-location { color: var(--editorial-muted); font-size: 14px; line-height: 22px; }
-.about-reading { margin-block: 40px; display: grid; gap: 48px; }
-.about-section { display: grid; gap: 16px; }
-.about-section h2 { font-size: 24px; line-height: 32px; letter-spacing: -.01em; font-weight: 500; }
-.about-section p, .about-closing p { font-size: 19px; line-height: 31px; }
-.about-section p + p { color: var(--editorial-muted); }
-.about-closing { display: grid; gap: 24px; padding: 8px 0 48px; }
-.about-closing::before { content: ''; height: 1px; background: var(--editorial-rule); }
-.about-closing-links { display: grid; justify-items: start; gap: 8px; }
-.about-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--editorial-accent); font-size: 16px; line-height: 24px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+/* /about — Figma 151:89 "About V5". */
+.about-page { font-family: var(--font-body); }
+.about-head { display: grid; justify-items: start; gap: 28px; padding: clamp(28px, 3vw, 40px) 0 clamp(40px, 5vw, 72px); }
+.about-back { font: 500 13px/20px var(--font-mono); color: var(--color-olive); text-decoration: underline; text-underline-offset: 3px; }
+.about-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; align-self: stretch; }
+.about-kicker { font: 500 13px/18px var(--font-mono); text-transform: uppercase; color: var(--color-red); }
+.about-head h1 { margin-top: 6px; font: 800 clamp(56px, 9.2vw, 132px)/1.09 var(--font-display); letter-spacing: -.049em; color: var(--color-ink); overflow-wrap: anywhere; }
+.about-draft { margin-bottom: 24px; padding: 5px 10px; border: 1px solid var(--color-red); border-radius: var(--radius-sm); font: 600 10px/14px var(--font-mono); letter-spacing: .8px; text-transform: uppercase; color: var(--color-red); }
+.about-lead { max-width: 860px; font: 500 clamp(22px, 2.1vw, 30px)/1.33 var(--font-body); letter-spacing: -.02em; color: var(--color-olive); }
+.about-location { font: 500 13px/20px var(--font-mono); color: var(--color-muted); }
+.about-body { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: clamp(48px, 6.7vw, 96px); align-items: start; padding-bottom: 80px; }
+.about-body[data-rail="none"] { grid-template-columns: minmax(0, 1fr); }
+.about-rail { position: sticky; top: calc(var(--site-header-offset) + 24px); display: grid; }
+.about-rail-title, .about-rail-count { font: 500 11px/16px var(--font-mono); letter-spacing: .8px; text-transform: uppercase; }
+.about-rail-title { color: var(--color-muted); }
+.about-rail dl { margin-top: 14px; border-top: var(--hairline); }
+.about-rail dl > div { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
+.about-rail dl > div:last-child { border-bottom: var(--hairline); }
+.about-rail dt { font: 500 10px/14px var(--font-mono); letter-spacing: .8px; text-transform: uppercase; color: var(--color-muted); }
+.about-rail dd { font: 400 16px/23px var(--font-display); color: var(--color-ink); }
+.about-rail-count { padding-top: 28px; color: var(--color-red); }
+.about-chapters { border-bottom: var(--hairline); }
+.about-section { display: grid; grid-template-columns: clamp(100px, 10.4vw, 150px) minmax(0, 1fr); column-gap: 36px; padding: 36px 0 48px; border-top: 1px solid var(--color-line); }
+.about-section:first-child { border-top: var(--hairline); }
+.about-number { font: 200 clamp(64px, 6.7vw, 96px)/.96 var(--font-display); letter-spacing: -4.5px; color: var(--color-line); }
+.about-copy { display: grid; gap: 18px; min-width: 0; padding-top: 10px; }
+.about-copy h2 { font: 800 clamp(28px, 2.8vw, 40px)/1.15 var(--font-display); letter-spacing: -.04em; color: var(--color-ink); }
+.about-copy p { font: 400 19px/30px var(--font-body); color: var(--color-muted); }
+.about-facts { border-top: var(--hairline); }
+.about-facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--color-line); }
+.about-facts dt { padding-top: 5px; font: 500 10px/14px var(--font-mono); letter-spacing: .8px; text-transform: uppercase; color: var(--color-muted); }
+.about-facts dd { font: 400 17px/27px var(--font-body); color: var(--color-ink); }
+.about-closing { background: var(--color-forest); color: var(--color-paper); }
+.about-closing-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 48px 0; }
+.about-closing p { max-width: 760px; font: 600 clamp(24px, 2.3vw, 32px)/1.25 var(--font-display); letter-spacing: -.03em; }
+.about-closing-links { display: grid; justify-items: end; gap: 12px; }
+.about-closing-action { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 24px; border: 1px solid var(--color-sand); border-radius: var(--radius-md); color: var(--color-paper); font: 500 15px/20px var(--font-display); text-decoration: none; }
+.about-closing-action:hover, .about-closing-secondary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.about-closing-secondary { font: 500 14px/20px var(--font-mono); color: var(--color-sand); text-decoration: underline; text-underline-offset: 3px; }
+/* Olive on forest is too faint for a focus ring. */
+.editorial .about-closing a:focus-visible { outline-color: var(--color-paper); }
+@media (max-width: 1023px) {
+  .about-body { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .about-rail { position: static; }
+}
 @media (max-width: 767px) {
-  .about-page .about-intro { padding-top: 40px; }
-  .about-intro h1 { font-size: 38px; line-height: 46px; }
-  .about-lead { font-size: 20px; line-height: 31px; }
-  .about-section h2 { font-size: 22px; line-height: 30px; }
-  .about-section p, .about-closing p { font-size: 17px; line-height: 28px; }
+  .about-section { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 28px 0 40px; }
+  .about-number { font-size: 56px; letter-spacing: -2.5px; }
+  .about-copy { padding-top: 0; }
+  .about-copy p { font-size: 17px; line-height: 27px; }
+  .about-facts > div { grid-template-columns: minmax(0, 1fr); }
+  .about-body { padding-bottom: 56px; }
+  .about-closing-inner { padding: 40px 0; }
+  .about-closing-links { justify-items: start; }
+  .about-draft { margin-bottom: 0; }
 }
