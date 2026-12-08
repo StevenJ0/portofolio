@@ -1,2 +1,0 @@
-Command: npm.cmd run lint
-{"chunk_id":"486228","wall_time_seconds":10.0079952,"session_id":23610,"original_token_count":9,"output":"\n> web-porto@0.1.0 lint\n> eslint .\n\n"}

@@ -11,6 +11,10 @@
 /playwright-report/
 /test-results/
 /private-evidence/
+/artifacts/
+/tools/living-workspace/node_modules/
+/tools/living-workspace/out/
+/tools/living-workspace/reference/
 
 # next.js
 /.next/

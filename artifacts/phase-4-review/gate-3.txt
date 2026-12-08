@@ -1,2 +1,0 @@
-Command: npm.cmd run validate:content
-{"chunk_id":"980c52","wall_time_seconds":1.1952485,"exit_code":0,"original_token_count":26,"output":"\n> web-porto@0.1.0 validate:content\n> tsx scripts/validate-content.mjs\n\nContent validated: 4 projects\n"}
