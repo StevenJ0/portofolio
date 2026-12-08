@@ -6,14 +6,14 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) test(`home preview at ${w
   await page.setViewportSize({ width, height: 900 });
   await page.goto('/home-preview');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Steven Jonathan');
-  await expect(page.locator('#projects')).toContainText('No projects have been published yet.');
+  await expect(page.locator('#projects')).toContainText('WalletX'); // real data: the featured project leads Selected work
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  await expect(page.locator('.experience-trigger strong').first()).toHaveCSS('font-size', width < 768 ? '22px' : '24px');
+  await expect(page.locator('.experience-trigger strong').first()).toHaveCSS('font-size', width < 768 ? '22px' : '34px');
   await expect(page.locator('.home-projects')).toHaveCSS('font-family', /instrument/);
   const about = await page.locator('.about-statement').boundingBox();
   const location = await page.locator('.about-location').boundingBox();
   if (width >= 1024) expect(location?.x).toBe(about?.x);
-  for (const name of ['Telkom Indonesia', 'DBS Foundation Coding Camp']) {
+  for (const name of ['Telkom Regional 4', 'DBS Foundation Coding Camp']) {
     const trigger = page.getByRole('button', { name: new RegExp(name) });
     await trigger.click();
     const dialog = page.getByRole('dialog', { name });

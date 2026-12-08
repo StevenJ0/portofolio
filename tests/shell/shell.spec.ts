@@ -17,10 +17,8 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       expect(bounds!.width).toBeCloseTo(width === 390 ? 342 : 1248, 0);
     }
     expect(await page.evaluate(() => getComputedStyle(document.documentElement, '::-webkit-scrollbar-thumb').backgroundImage)).toBe('none');
-    await expect(page.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute('href', '/#projects');
-    await expect(page.getByRole('link', { name: 'Experience', exact: true })).toHaveAttribute('href', '/#experience');
-    await expect(page.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/#about');
-    await expect(page.getByRole('link', { name: 'Now', exact: true })).toHaveAttribute('href', '/#now');
+    // Desktop links are display:none below 768px (the menu button replaces them), so match by CSS, not role.
+    for (const id of ['projects', 'experience', 'about', 'now']) await expect(page.locator('.site-nav-list a', { hasText: new RegExp(`^\\d\\d ${id}`) })).toHaveAttribute('href', `/#${id}`);
     await expect(page.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', /^mailto:/);
     await expect(page.getByRole('link', { name: 'View résumé' })).toHaveAttribute('href', '/files/cv.pdf');
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
