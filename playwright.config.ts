@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/smoke',
+  outputDir: './test-results/smoke',
   fullyParallel: false,
   use: { baseURL: 'http://127.0.0.1:3201', browserName: 'chromium', launchOptions: { chromiumSandbox: true } },
   projects: [
